@@ -15,7 +15,6 @@ public class Inventory : MonoBehaviour
     public GameObject panelInventory;
     public Transform isiList;
     public Button tombolItemPrefab;
-    public NightVision nightVision;
     public MonoBehaviour[] scriptDimatikan;
     [SerializeField] private InputActionReference inventoryAction;
 
@@ -128,7 +127,14 @@ public class Inventory : MonoBehaviour
     {
         if (nama == "Baterai")
         {
-            if (nightVision != null) nightVision.IsiUlangBaterai();
+            if (SumberBaterai.Instance == null)
+            {
+                Pesan("Prodi ini tidak butuh baterai");
+                return;
+            }
+            string hasil;
+            SumberBaterai.Instance.IsiUlang(this, out hasil);
+            Pesan(hasil);
         }
         else
         {
