@@ -56,6 +56,8 @@ public class StalkerAI : MonoBehaviour
     float terakhirLihat;
     Vector3 titikTujuan;
     Vector3 posisiTerakhir;
+    float akhirTerpaku;
+    bool terpaku;
 
     public State StateSekarang { get { return state; } }
 
@@ -89,6 +91,18 @@ public class StalkerAI : MonoBehaviour
             if (agent.isOnNavMesh) agent.isStopped = true;
             return;
         }
+
+        if (terpaku)
+        {
+            if (Time.time < akhirTerpaku)
+            {
+                if (agent.isOnNavMesh) agent.isStopped = true;
+                return;
+            }
+            terpaku = false;
+            if (agent.isOnNavMesh) agent.isStopped = false;
+        }
+
         if (state == State.Catch) return;
 
         bool lihat = BisaMelihatPemain();
@@ -250,6 +264,19 @@ public class StalkerAI : MonoBehaviour
         float selisihY = Mathf.Abs(pemain.position.y - transform.position.y);
         return selisihY <= toleransiTinggi && JarakDatar(pemain.position) <= jarakTangkap;
     }
+
+    // Dipanggil flash Teknik Elektro: Stalker berhenti, lalu mencari-cari di sekitarnya.
+    public void Terpaku(float durasi)
+    {
+        if (state == State.Catch || TangkapManager.selesai || ForsakenClock.selesai) return;
+
+        akhirTerpaku = Time.time + durasi;
+        terpaku = true;
+        posisiTerakhir = transform.position;
+        Ganti(State.LostTrack);
+        agent.isStopped = true;
+    }
+
 
     // ---------- Pendengaran ----------
 
