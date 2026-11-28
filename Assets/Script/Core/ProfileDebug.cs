@@ -27,4 +27,18 @@ public class ProfileDebug : MonoBehaviour
         ProfileService.ResetProfil();
         Debug.Log("Profil direset");
     }
+
+    [ContextMenu("Buka semua prodi dan kosmetik (tes)")]
+    void BukaSemua()
+    {
+        var db = GameDatabase.Instance;
+        foreach (var p in db.semuaProdi)
+            if (p != null && !ProfileService.ProdiTerbuka(p.id))
+                ProfileService.Current.prodiTerbuka.Add(p.id);
+        foreach (var k in db.semuaKosmetik)
+            if (k != null && !ProfileService.MemilikiKosmetik(k.id))
+                ProfileService.Current.kosmetikDimiliki.Add(k.id);
+        ProfileService.Simpan();
+        Debug.Log("Semua prodi dan kosmetik dibuka (tes)");
+    }
 }

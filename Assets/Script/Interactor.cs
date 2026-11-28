@@ -12,6 +12,7 @@ public class Interactor : MonoBehaviour
 
     Pickup target;
     ForsakenClock jam;
+    PanelLampu panel;
 
     void OnEnable()
     {
@@ -40,6 +41,7 @@ public class Interactor : MonoBehaviour
     {
         target = null;
         jam = null;
+        panel = null;
 
         if (!Terblokir())
         {
@@ -48,12 +50,14 @@ public class Interactor : MonoBehaviour
             {
                 target = hit.collider.GetComponentInParent<Pickup>();
                 jam = hit.collider.GetComponentInParent<ForsakenClock>();
+                panel = hit.collider.GetComponentInParent<PanelLampu>();
             }
         }
 
         if (teksPrompt != null)
         {
             if (jam != null) teksPrompt.text = jam.TeksPrompt();
+            else if (panel != null) teksPrompt.text = panel.TeksPrompt();
             else if (target != null) teksPrompt.text = "[F] Ambil " + target.namaItem;
             else teksPrompt.text = "";
         }
@@ -69,11 +73,24 @@ public class Interactor : MonoBehaviour
             return;
         }
 
+        if (panel != null)
+        {
+            panel.Interaksi();
+            return;
+        }
+
         if (target == null) return;
 
         if (target.adalahKunci)
         {
             if (KeyManager.Instance != null) KeyManager.Instance.AmbilKunci();
+            Destroy(target.gameObject);
+            return;
+        }
+
+        if (target.khusus != JenisKhusus.Tidak)
+        {
+            AbilityEvents.PickupKhusus(target.khusus);
             Destroy(target.gameObject);
             return;
         }
