@@ -21,4 +21,4 @@ MonoBehaviour:
   ikon: {fileID: 0}
   terbukaAwal: 0
   hargaUnlock: 500
-  abilityPrefab: {fileID: 585784544165459041, guid: 09582e1820c14da40b7f6dbde540b5fd, type: 3}
+  abilityPrefab: {fileID: 7772700334565059802, guid: 1bbce441e571e8b4ba8ee1eedeec0ca6, type: 3}
