@@ -1,153 +1,83 @@
-using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class ProdiPanel : MenuPanel
 {
-    [Header("Daftar")]
-    [SerializeField] Transform wadahKartu;
-    [SerializeField] KartuProdi kartuPrefab;
-
-    [Header("Detail")]
-    [SerializeField] TMP_Text teksNama;
-    [SerializeField] TMP_Text teksStatus;
-    [SerializeField] TMP_Text teksDeskripsi;
-    [SerializeField] TMP_Text teksAbility;
-    [SerializeField] Image gambarIkon;
-
-    [Header("Tombol")]
-    [SerializeField] Button tombolAksi;
-    [SerializeField] TMP_Text teksTombolAksi;
-    [SerializeField] Button tombolTampilan;
+    [SerializeField] string namaSceneGame = "gedung";
 
     [Header("Tujuan")]
     [SerializeField] MenuPanel panelShop;
     [SerializeField] MenuPanel panelTampilan;
 
-    readonly List<KartuProdi> kartu = new List<KartuProdi>();
-    ProdiData dilihat;
-    bool terbangun;
-
-    void Awake()
-    {
-        tombolAksi.onClick.AddListener(OnAksi);
-        tombolTampilan.onClick.AddListener(OnTampilan);
-    }
+    public bool AdaPanelTampilan { get { return panelTampilan != null; } }
 
     void OnEnable()
     {
+        SembunyikanUILama();
         ProfileService.OnBerubah += Segarkan;
-        Bangun();
-
-        // Awal dibuka: lihat prodi yang sedang terpilih
-        var db = GameDatabase.Instance;
-        dilihat = db != null ? db.CariProdi(ProfileService.Current.prodiTerpilih) : null;
-        if (dilihat == null && kartu.Count > 0) dilihat = kartu[0].Data;
-
-        Segarkan();
+        ProdiUI.Tampil(this);
     }
 
     void OnDisable()
     {
         ProfileService.OnBerubah -= Segarkan;
+        ProdiUI.Sembunyi();
     }
 
-    void Bangun()
+    void Segarkan() { ProdiUI.Segarkan(); }
+
+    void SembunyikanUILama()
     {
-        if (terbangun) return;
-
-        var db = GameDatabase.Instance;
-        if (db == null) return;
-
-        foreach (var prodi in db.semuaProdi)
+        foreach (Transform anak in transform)
         {
-            if (prodi == null) continue;
-            var k = Instantiate(kartuPrefab, wadahKartu);
-            k.Siapkan(prodi, Lihat);
-            kartu.Add(k);
+            if (anak.GetComponentInChildren<ConfirmDialog>(true) != null) continue;
+            anak.gameObject.SetActive(false);
         }
-        terbangun = true;
     }
 
-    void Lihat(ProdiData prodi)
+    // Klik atau Enter pada kartu
+    public void PilihKartu(ProdiData d)
     {
-        dilihat = prodi;
-        Segarkan();
-    }
+        if (d == null) return;
 
-    void Segarkan()
-    {
-        var p = ProfileService.Current;
-
-        foreach (var k in kartu)
+        if (ProfileService.ProdiTerbuka(d.id))
         {
-            k.Perbarui(ProfileService.ProdiTerbuka(k.Data.id),
-                       k.Data.id == p.prodiTerpilih,
-                       k.Data == dilihat);
-        }
-
-        TampilkanDetail();
-    }
-
-    void TampilkanDetail()
-    {
-        if (dilihat == null) return;
-
-        var p = ProfileService.Current;
-        bool terbuka = ProfileService.ProdiTerbuka(dilihat.id);
-        bool terpilih = dilihat.id == p.prodiTerpilih;
-
-        teksNama.text = dilihat.namaTampil;
-        teksDeskripsi.text = dilihat.deskripsi;
-        teksAbility.text = "Ability: " + dilihat.namaAbility + "\n" + dilihat.deskripsiAbility;
-
-        if (gambarIkon != null)
-        {
-            gambarIkon.sprite = dilihat.ikon;
-            gambarIkon.enabled = dilihat.ikon != null;
-        }
-
-        if (terpilih)
-        {
-            teksStatus.text = "Prodi aktif";
-            teksTombolAksi.text = "Terpilih";
-            tombolAksi.interactable = false;
-        }
-        else if (terbuka)
-        {
-            teksStatus.text = "Terbuka";
-            teksTombolAksi.text = "Pilih Prodi";
-            tombolAksi.interactable = true;
-        }
-        else
-        {
-            teksStatus.text = "Terkunci";
-            teksTombolAksi.text = "Buka di Shop (" + dilihat.hargaUnlock + ")";
-            tombolAksi.interactable = true;
-        }
-
-        // Ubah tampilan hanya untuk prodi yang sedang terpilih
-        tombolTampilan.gameObject.SetActive(terpilih);
-    }
-
-    void OnAksi()
-    {
-        if (dilihat == null) return;
-
-        if (ProfileService.ProdiTerbuka(dilihat.id))
-        {
-            ProfileService.PilihProdi(dilihat.id);   // Simpan memicu Segarkan lewat OnBerubah
+            ProfileService.PilihProdi(d.id);     // memicu Segarkan lewat OnBerubah
         }
         else if (MenuNavigator.Instance != null && panelShop != null)
         {
             MenuNavigator.Instance.Buka(panelShop);
         }
+        else
+        {
+            KonfirmasiUI.Buka("Prodi terkunci",
+                "Buka prodi ini di Shop dengan " + d.hargaUnlock + " currency.", "OK", null, null);
+        }
     }
 
-    void OnTampilan()
+    public void BukaTampilan()
     {
         if (MenuNavigator.Instance != null && panelTampilan != null)
             MenuNavigator.Instance.Buka(panelTampilan);
+    }
+
+    public void Kembali()
+    {
+        if (MenuNavigator.Instance != null) MenuNavigator.Instance.Kembali();
+    }
+
+    public void Mulai()
+    {
+        GameSession.MulaiRun();
+
+        if (GameSession.ProdiAktif == null)
+        {
+            KonfirmasiUI.Buka("Belum ada prodi",
+                "Pilih prodi yang terbuka dulu.", "OK", null, null);
+            return;
+        }
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(namaSceneGame);
     }
 }

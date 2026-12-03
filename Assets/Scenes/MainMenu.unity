@@ -476,6 +476,7 @@ GameObject:
   - component: {fileID: 57536639}
   - component: {fileID: 57536638}
   - component: {fileID: 57536640}
+  - component: {fileID: 57536641}
   m_Layer: 5
   m_Name: PanelSetting
   m_TagString: Untagged
@@ -557,6 +558,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b71f930011181545a47aef672b338e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuPanel
+--- !u!114 &57536641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 57536636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bc20e79c2039e5418db80aa1454bd03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettingsPanel
 --- !u!1 &60820968
 GameObject:
   m_ObjectHideFlags: 0
@@ -1473,12 +1486,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConfirmDialog
   kotak: {fileID: 1484406853}
-  teksJudul: {fileID: 306892330}
-  teksPesan: {fileID: 1155892740}
-  teksYa: {fileID: 650634349}
-  teksTidak: {fileID: 164198778}
-  tombolYa: {fileID: 111492377}
-  tombolTidak: {fileID: 829822822}
 --- !u!1 &132901076
 GameObject:
   m_ObjectHideFlags: 0
@@ -2461,9 +2468,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuPanel
   namaSceneGame: gedung
+  panelNewRun: {fileID: 1211958898}
+  panelShop: {fileID: 1247167370}
+  panelSettings: {fileID: 57536640}
+  panelCredits: {fileID: 1875837829}
   teksCurrency: {fileID: 1549018305}
   teksProdi: {fileID: 1160344783}
-  panelShop: {fileID: 1247167370}
   teksLevel: {fileID: 0}
 --- !u!1 &299897763
 GameObject:
@@ -7052,6 +7062,7 @@ RectTransform:
   - {fileID: 1247167367}
   - {fileID: 57536637}
   - {fileID: 1820553430}
+  - {fileID: 1875837827}
   - {fileID: 130328988}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -8582,16 +8593,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5def4c15fae24ae4ea74f230b63977ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuPanel
-  wadahKartu: {fileID: 1837392836}
-  kartuPrefab: {fileID: 7203642657730960046, guid: b110c5fb04c5cd440a534f822ec8c622, type: 3}
-  teksNama: {fileID: 968434972}
-  teksStatus: {fileID: 676681402}
-  teksDeskripsi: {fileID: 1227767183}
-  teksAbility: {fileID: 1862301029}
-  gambarIkon: {fileID: 490693101}
-  tombolAksi: {fileID: 299897765}
-  teksTombolAksi: {fileID: 2000032921}
-  tombolTampilan: {fileID: 4508052}
+  namaSceneGame: gedung
   panelShop: {fileID: 1247167370}
   panelTampilan: {fileID: 1820553433}
 --- !u!1 &1227767181
@@ -13709,6 +13711,37 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1 &1855235545
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1855235546}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1855235546
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1855235545}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1471.2717, y: 0.00001, z: 1171.4363}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1862301027
 GameObject:
   m_ObjectHideFlags: 0
@@ -13973,6 +14006,132 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1875837826
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1875837827}
+  - component: {fileID: 1875837831}
+  - component: {fileID: 1875837830}
+  - component: {fileID: 1875837829}
+  - component: {fileID: 1875837828}
+  m_Layer: 5
+  m_Name: PanelCredit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1875837827
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1875837826}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 924098507}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1875837828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1875837826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc2e33834d2babc4c86d3735a2f4711c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreditsPanel
+  tim: 'Muh. Indra Anugrah
+
+    Game design, programming, UI/UX, dan integrasi aset
+
+
+    Satpam,
+    Penjaga Kantin, dan Ketua BEM
+
+    Karakter NPC fiksi dalam game'
+  aset: 'Unity 6 (URP)
+
+    Model 3D: dibuat di Blender
+
+    Font UI: Inter (SIL
+    Open Font License)
+
+    Input System, Cinemachine, AI Navigation
+
+    TextMeshPro'
+  terimaKasih: 'Institut Teknologi Kalimantan
+
+    Dosen pembimbing dan rekan kelompok
+
+    Semua
+    pemain yang berani menyelesaikan malam di kampus.'
+--- !u!114 &1875837829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1875837826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b71f930011181545a47aef672b338e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuPanel
+--- !u!114 &1875837830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1875837826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1875837831
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1875837826}
+  m_CullTransparentMesh: 1
 --- !u!1 &1901222746
 GameObject:
   m_ObjectHideFlags: 0
@@ -16033,3 +16192,4 @@ SceneRoots:
   - {fileID: 1677407553}
   - {fileID: 2011398695}
   - {fileID: 50267428}
+  - {fileID: 1855235546}

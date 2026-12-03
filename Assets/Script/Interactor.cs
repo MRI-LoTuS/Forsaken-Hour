@@ -54,13 +54,14 @@ public class Interactor : MonoBehaviour
             }
         }
 
-        if (teksPrompt != null)
-        {
-            if (jam != null) teksPrompt.text = jam.TeksPrompt();
-            else if (panel != null) teksPrompt.text = panel.TeksPrompt();
-            else if (target != null) teksPrompt.text = "[F] Ambil " + target.namaItem;
-            else teksPrompt.text = "";
-        }
+        string prompt;
+        if (jam != null) prompt = jam.TeksPrompt();
+        else if (panel != null) prompt = panel.TeksPrompt();
+        else if (target != null) prompt = "[F] Ambil " + target.namaItem;
+        else prompt = "";
+
+        HudData.Prompt = prompt;
+        if (teksPrompt != null) teksPrompt.text = prompt;
     }
 
     void OnInteract(InputAction.CallbackContext context)
