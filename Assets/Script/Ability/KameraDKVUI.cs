@@ -81,7 +81,8 @@ public class KameraDKVUI : MonoBehaviour
         }
 
         if (titikRec != null)
-            titikRec.alpha = Mathf.Sin(Time.unscaledTime * kecepatanKedip * Mathf.PI * 2f) > -0.3f ? 1f : 0f;
+            titikRec.alpha = (PengaturanGameplay.KurangiKedip
+                || Mathf.Sin(Time.unscaledTime * kecepatanKedip * Mathf.PI * 2f) > -0.3f) ? 1f : 0f;
     }
 
     // Dipanggil dari AbilityDKV.Update

@@ -179,7 +179,11 @@ public class StalkerAI : MonoBehaviour
         if (catatState && baru != state)
             Debug.Log("Stalker: " + state + " -> " + baru);
 
-        if (baru == State.Hunt && state != State.Hunt) StatusPemain.Kejut(8f);
+        if (baru == State.Hunt && state != State.Hunt)
+        {
+            StatusPemain.Kejut(8f);
+            HudData.Notif("Stalker mengejar!  Bersembunyi", 3f);
+        }
         state = baru;
         mulaiState = Time.time;
         sudahSampai = false;

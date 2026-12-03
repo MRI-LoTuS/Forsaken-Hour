@@ -21,6 +21,7 @@ public class Inventory : MonoBehaviour
     public static bool terbuka { get; private set; }
 
     readonly List<string> isi = new List<string>();
+    public IReadOnlyList<string> Isi { get { return isi; } }
     float timerPesan;
 
     void Start()
@@ -59,7 +60,7 @@ public class Inventory : MonoBehaviour
         if (terbuka && PauseMenu.isPaused)
         {
             terbuka = false;
-            if (panelInventory != null) panelInventory.SetActive(false);
+            InventoryUI.Sembunyi();
         }
     }
 
@@ -74,17 +75,16 @@ public class Inventory : MonoBehaviour
     void Buka()
     {
         terbuka = true;
-        if (panelInventory != null) panelInventory.SetActive(true);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         SetPlayerScript(false);
-        BangunDaftar();
+        InventoryUI.Tampil(this);
     }
 
     void Tutup()
     {
         terbuka = false;
-        if (panelInventory != null) panelInventory.SetActive(false);
+        InventoryUI.Sembunyi();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         SetPlayerScript(true);
@@ -116,11 +116,34 @@ public class Inventory : MonoBehaviour
         return n;
     }
 
+    // Item pertama di inventory, untuk slot cepat di HUD
+    public bool ItemUtama(out string nama, out int jumlah)
+    {
+        nama = "";
+        jumlah = 0;
+        if (isi.Count == 0) return false;
+        nama = isi[0];
+        jumlah = Jumlah(nama);
+        return true;
+    }
+
     public bool Pakai(string nama)
     {
         bool berhasil = isi.Remove(nama);
         if (berhasil) Refresh();
         return berhasil;
+    }
+
+    public void GunakanItem(string nama)
+    {
+        Gunakan(nama);
+    }
+
+    public void Buang(string nama)
+    {
+        if (!isi.Remove(nama)) return;
+        Pesan("Membuang " + nama);
+        Refresh();
     }
 
     void Gunakan(string nama)
@@ -166,6 +189,7 @@ public class Inventory : MonoBehaviour
 
     void Pesan(string teks)
     {
+        HudData.Notif(teks);
         if (teksPesan == null) return;
         teksPesan.text = teks;
         timerPesan = 2f;
@@ -190,7 +214,7 @@ public class Inventory : MonoBehaviour
             teksInventory.text = sb.ToString();
         }
 
-        if (terbuka) BangunDaftar();
+        if (terbuka) { BangunDaftar(); InventoryUI.Segarkan(); }
     }
 
     void BangunDaftar()

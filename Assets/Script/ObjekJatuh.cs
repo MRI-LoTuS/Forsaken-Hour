@@ -44,6 +44,7 @@ public class ObjekJatuh : MonoBehaviour
         berbunyi = true;
         Kebisingan.Buat(transform.position, radiusSuara);   // Stalker mendengar ini
         if (klipBenturan != null) AudioSource.PlayClipAtPoint(klipBenturan, transform.position, 1f);
+        Subtitle.Tampil("[Benda jatuh]");
     }
 
     void OnDrawGizmos()

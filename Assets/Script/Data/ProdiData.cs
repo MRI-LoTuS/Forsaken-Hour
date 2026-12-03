@@ -14,4 +14,10 @@ public class ProdiData : ScriptableObject
     public GameObject abilityPrefab;
     public int levelSyarat;
     public string ruangAwal;
+    [Header("Tampilan Pilih Prodi")]
+    public string infoAbility;                    // contoh: KLIK KANAN  ·  COOLDOWN 25 DETIK
+    [Range(0f, 1f)] public float statKontrol = 0.5f;
+    [Range(0f, 1f)] public float statUtilitas = 0.5f;
+    [Range(0f, 1f)] public float statStealth = 0.5f;
+    [Range(0f, 1f)] public float statKerumitan = 0.5f;
 }

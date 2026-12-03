@@ -297,8 +297,10 @@ public class DirectorAI : MonoBehaviour
         a.volume = 0.8f;
         a.pitch = UnityEngine.Random.Range(0.75f, 1.1f);
         a.Play();
+        Subtitle.Tampil("[Suara aneh di kejauhan]");
         Destroy(go, a.clip.length / a.pitch + 0.5f);
 
+        HudData.Notif("Suara aneh terdengar di dekatmu", 3f);
         bisaSuara = Time.time + cooldownSuara;
         Catat("Suara aneh");
         return true;

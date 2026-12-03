@@ -60,6 +60,7 @@ public class KeyManager : MonoBehaviour
     public void AmbilKunci()
     {
         terkumpul++;
+        HudData.Notif("Kunci diambil  (" + terkumpul + "/" + totalKunci + ")");
         UpdateUI();
     }
 

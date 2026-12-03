@@ -18,6 +18,7 @@ public class AbilityController : MonoBehaviour
     public Inventory InventoryPemain { get { return inventory; } }
     public Transform Pemain { get { return transform; } }
     public AbilityBase Ability { get { return ability; } }
+    public TMP_Text TeksHud { get { return teksHud; } }
 
     AbilityBase ability;
     bool terpasang;
@@ -113,6 +114,7 @@ public class AbilityController : MonoBehaviour
 
     public void Pesan(string teks)
     {
+        HudData.Notif(teks);
         pesan = teks;
         timerPesan = 2.5f;
     }

@@ -41,34 +41,39 @@ public class PauseMenu : MonoBehaviour
         if (TangkapManager.selesai) return;
         if (ForsakenClock.selesai) return;
 
-        if (isPaused)
-        {
-            Resume();
-        }
-        else
-        {
-            Pause();
-        }
+        // Esc saat modal terbuka: tutup modal saja
+        if (KonfirmasiUI.Tampil) { KonfirmasiUI.Tutup(); return; }
+        if (PengaturanDiGame.Terbuka) { PengaturanDiGame.Tutup(); return; }
+
+        if (isPaused) Resume();
+        else Pause();
     }
 
-    public void Pause() 
+    public void Pause()
     {
         isPaused = true;
-        pausePanel.SetActive(true);
+        if (pausePanel != null) pausePanel.SetActive(false);   // panel lama tidak dipakai
+        PauseUI.Tampil(this);
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         SetPlayerScript(false);
     }
 
-    public void Resume() 
+    public void Resume()
     {
         isPaused = false;
-        pausePanel.SetActive(false);
+        if (pausePanel != null) pausePanel.SetActive(false);
+        PauseUI.Sembunyi();
         Time.timeScale = 1.0f;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         SetPlayerScript(true);
+    }
+
+    public void BukaPengaturan()
+    {
+        PengaturanDiGame.Buka();
     }
 
     public void KeMenuUtama() 
