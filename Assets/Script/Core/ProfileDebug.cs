@@ -41,4 +41,12 @@ public class ProfileDebug : MonoBehaviour
         ProfileService.Simpan();
         Debug.Log("Semua prodi dan kosmetik dibuka (tes)");
     }
+
+    [ContextMenu("Tambah 300 EXP")]
+    void TambahExp()
+    {
+        ProfileService.Current.exp += 300;
+        ProfileService.Simpan();
+        Debug.Log(Progresi.Ringkas());
+    }
 }

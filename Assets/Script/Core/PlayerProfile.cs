@@ -16,6 +16,9 @@ public class PlayerProfile
     // progres
     public int currency;
     public int gedungTerjauh;
+    public int exp;
+    public int levelDilihat = 1;
+    public List<string> sudahDiberitahu = new List<string>();
     public List<string> prodiTerbuka = new List<string>();
     public List<string> kosmetikDimiliki = new List<string>();
     public string prodiTerpilih = "";

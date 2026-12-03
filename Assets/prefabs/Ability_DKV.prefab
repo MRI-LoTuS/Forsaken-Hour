@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8108271621250430164
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1339248503572796476}
+  - component: {fileID: -6316338449468540557}
+  m_Layer: 0
+  m_Name: Ability_DKV
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1339248503572796476
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8108271621250430164}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -151.90143, y: 42.0022, z: 128.7832}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-6316338449468540557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8108271621250430164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aa003d09428a904a8b318dc6134dcd8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityDKV
+  namaAbility: Ability
+  cooldown: 10
+  pengurangPerDetik: 5
+  profilKustom: {fileID: 0}
+  nyalakanPostProcessingSaatAktif: 1
+  warnaFilter: {r: 0.55, g: 1, b: 0.72, a: 1}
+  eksposur: 1
+  kontras: 15
+  saturasi: -70
+  vignetteIntensitas: 0.45
+  bloomIntensitas: 0.8
+  warnaAmbient: {r: 0.16, g: 0.26, b: 0.24, a: 1}
+  warnaCahaya: {r: 0.55, g: 1, b: 0.8, a: 1}
+  intensitasCahaya: 3
+  jangkauanCahaya: 28
+  sudutLuar: 85
+  sudutDalam: 35
+  kecepatanFade: 5

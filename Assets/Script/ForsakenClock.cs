@@ -55,10 +55,15 @@ public class ForsakenClock : MonoBehaviour
     void Menang()
     {
         selesai = true;
-        if (visual != null) visual.material.color = warnaMati;
+
+        var hasil = RunSelesai.Akhiri(true);
+        if (teksHadiah != null) teksHadiah.text = hasil.Ringkasan();
+
+        // Efek visual hanya untuk objek di scene, bukan aset prefab
+        if (visual != null && visual.gameObject.scene.IsValid())
+            visual.material.color = warnaMati;
+
         if (panelMenang != null) panelMenang.SetActive(true);
-            var hasil = RunSelesai.Akhiri(true);
-            if (teksHadiah != null) teksHadiah.text = hasil.Ringkasan();
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
