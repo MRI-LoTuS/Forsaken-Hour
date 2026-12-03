@@ -13,4 +13,5 @@ public class CosmeticData : ScriptableObject
     public ProdiData prodiKhusus;      // kosong = bisa dipakai semua prodi
     public Sprite ikon;
     public GameObject prefabTampilan;  // diisi nanti
+    public int levelSyarat;
 }

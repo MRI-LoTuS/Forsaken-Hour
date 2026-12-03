@@ -1,0 +1,73 @@
+{
+  "adegan": "Laptop_Informatika_Anim",
+  "fps": 24,
+  "klip": [
+    {
+      "nama": "Angkat",
+      "mulai": 0,
+      "selesai": 14,
+      "loop": false
+    },
+    {
+      "nama": "Buka",
+      "mulai": 15,
+      "selesai": 40,
+      "loop": false
+    },
+    {
+      "nama": "Diam",
+      "mulai": 41,
+      "selesai": 88,
+      "loop": true
+    },
+    {
+      "nama": "Ketik",
+      "mulai": 89,
+      "selesai": 136,
+      "loop": true
+    },
+    {
+      "nama": "Pindah",
+      "mulai": 137,
+      "selesai": 152,
+      "loop": false
+    },
+    {
+      "nama": "Tutup",
+      "mulai": 153,
+      "selesai": 176,
+      "loop": false
+    },
+    {
+      "nama": "Turun",
+      "mulai": 177,
+      "selesai": 190,
+      "loop": false
+    }
+  ],
+  "events": [
+    {
+      "frame": 28,
+      "tipe": "layar_hidup"
+    },
+    {
+      "frame": 26,
+      "tipe": "sfx",
+      "nama": "ability_informatika_laptop_click_01"
+    },
+    {
+      "frame": 139,
+      "tipe": "sfx",
+      "nama": "ability_informatika_laptop_click_02"
+    },
+    {
+      "frame": 160,
+      "tipe": "layar_mati"
+    },
+    {
+      "frame": 170,
+      "tipe": "sfx",
+      "nama": "ability_informatika_laptop_click_03"
+    }
+  ]
+}

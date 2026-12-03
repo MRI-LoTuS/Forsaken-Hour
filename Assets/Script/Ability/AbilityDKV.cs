@@ -1,26 +1,45 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 // Ability DKV: klik kanan = nyalakan atau matikan kamera.
-// Night vision HANYA aktif saat kamera menyala: ambient teal + lampu di kamera + tint UI.
-// Memakai daya dari SumberBaterai (FR-27, FR-28).
+// Night vision HANYA aktif saat kamera menyala. Efeknya: Volume post-processing (bobot 0..1)
+// + ambient + lampu sorot di kamera. Memakai daya dari SumberBaterai (FR-27, FR-28).
 public class AbilityDKV : AbilityBase
 {
     [Header("Baterai")]
     [SerializeField] float pengurangPerDetik = 5f;     // FR-28
 
-    [Header("Efek Night Vision")]
-    [Tooltip("Warna ambient scene saat kamera menyala. Naikkan bila masih gelap.")]
-    [SerializeField] Color warnaAmbient = new Color(0.20f, 0.65f, 0.60f);
-    [SerializeField] Color warnaCahaya = new Color(0.50f, 1f, 0.90f);
-    [SerializeField] float jangkauanCahaya = 25f;
-    [SerializeField] float intensitasCahaya = 1.5f;
+    [Header("Volume Night Vision (URP)")]
+    [Tooltip("Kosongkan untuk memakai profil bawaan dari kode. Isi bila ingin profil buatan sendiri.")]
+    [SerializeField] VolumeProfile profilKustom;
+    [SerializeField] bool nyalakanPostProcessingSaatAktif = true;
+    [SerializeField] Color warnaFilter = new Color(0.55f, 1f, 0.72f);
+    [SerializeField] float eksposur = 1.0f;
+    [SerializeField] float kontras = 15f;
+    [Range(-100f, 0f)][SerializeField] float saturasi = -70f;
+    [Range(0f, 1f)][SerializeField] float vignetteIntensitas = 0.45f;
+    [Range(0f, 3f)][SerializeField] float bloomIntensitas = 0.8f;
+
+    [Header("Ambient")]
+    [SerializeField] Color warnaAmbient = new Color(0.16f, 0.26f, 0.24f);
+
+    [Header("Lampu Sorot")]
+    [SerializeField] Color warnaCahaya = new Color(0.55f, 1f, 0.80f);
+    [SerializeField] float intensitasCahaya = 3f;
+    [SerializeField] float jangkauanCahaya = 28f;
+    [SerializeField] float sudutLuar = 85f;
+    [SerializeField] float sudutDalam = 35f;
+
     [SerializeField] float kecepatanFade = 5f;
 
     SumberBaterai baterai;
     KameraDKVUI ui;
     Light cahaya;
+    Volume volume;
+    VolumeProfile profilRuntime;
+    UniversalAdditionalCameraData dataKamera;
     bool aktif;
 
     // Efek night vision: 0 = mati, 1 = penuh
@@ -28,6 +47,7 @@ public class AbilityDKV : AbilityBase
     bool efekTerpasang;
     AmbientMode modeAsli;
     Color ambientAsli;
+    bool postProcessingAsli;
 
     public bool Aktif { get { return aktif; } }
 
@@ -41,13 +61,59 @@ public class AbilityDKV : AbilityBase
         if (ui == null)
             Debug.LogWarning("AbilityDKV: KameraDKVUI tidak ada di scene. Jalankan Tools > Buat UI Kamera DKV.");
 
-        // Lampu menempel di kamera pemain, mati sampai kamera dinyalakan
+        if (pemilik.Kamera != null)
+            dataKamera = pemilik.Kamera.GetUniversalAdditionalCameraData();
+
+        BuatVolume();
+        BuatLampu();
+    }
+
+    void BuatVolume()
+    {
+        VolumeProfile profil = profilKustom;
+        if (profil == null)
+        {
+            profilRuntime = ScriptableObject.CreateInstance<VolumeProfile>();
+            profilRuntime.name = "Profil Night Vision (runtime)";
+
+            var warna = profilRuntime.Add<ColorAdjustments>(false);
+            warna.postExposure.Override(eksposur);
+            warna.contrast.Override(kontras);
+            warna.saturation.Override(saturasi);
+            warna.colorFilter.Override(warnaFilter);
+
+            var vignette = profilRuntime.Add<Vignette>(false);
+            vignette.color.Override(Color.black);
+            vignette.intensity.Override(vignetteIntensitas);
+            vignette.smoothness.Override(0.6f);
+
+            var bloom = profilRuntime.Add<Bloom>(false);
+            bloom.threshold.Override(0.9f);
+            bloom.intensity.Override(bloomIntensitas);
+
+            profil = profilRuntime;
+        }
+
+        var go = new GameObject("Volume Night Vision");
+        go.transform.SetParent(transform, false);
+        volume = go.AddComponent<Volume>();
+        volume.isGlobal = true;
+        volume.priority = 100f;
+        volume.weight = 0f;
+        volume.sharedProfile = profil;
+    }
+
+    void BuatLampu()
+    {
+        // Lampu sorot menempel di kamera pemain, menyorot ke arah pandang. Mati sampai kamera dinyalakan.
         var go = new GameObject("Cahaya Night Vision");
         go.transform.SetParent(pemilik.Kamera != null ? pemilik.Kamera.transform : pemilik.transform, false);
         cahaya = go.AddComponent<Light>();
-        cahaya.type = LightType.Point;
+        cahaya.type = LightType.Spot;
         cahaya.color = warnaCahaya;
         cahaya.range = jangkauanCahaya;
+        cahaya.spotAngle = sudutLuar;
+        cahaya.innerSpotAngle = sudutDalam;
         cahaya.intensity = 0f;
         cahaya.shadows = LightShadows.None;
         cahaya.enabled = false;
@@ -65,6 +131,7 @@ public class AbilityDKV : AbilityBase
         kekuatan = 0f;
         TerapkanEfek();
         if (cahaya != null) Destroy(cahaya.gameObject);
+        if (profilRuntime != null) Destroy(profilRuntime);
     }
 
     // Tidak bisa dinyalakan bila baterai habis (FR-27). Mematikan selalu boleh.
@@ -120,7 +187,7 @@ public class AbilityDKV : AbilityBase
         }
     }
 
-    // Ambient dan lampu dihitung dari 'kekuatan'. Pada 0, semua kembali seperti semula.
+    // Volume, ambient, dan lampu dihitung dari 'kekuatan'. Pada 0, semua kembali seperti semula.
     void TerapkanEfek()
     {
         if (kekuatan > 0f)
@@ -130,9 +197,16 @@ public class AbilityDKV : AbilityBase
                 efekTerpasang = true;
                 modeAsli = RenderSettings.ambientMode;
                 ambientAsli = RenderSettings.ambientLight;
+                if (dataKamera != null)
+                {
+                    postProcessingAsli = dataKamera.renderPostProcessing;
+                    if (nyalakanPostProcessingSaatAktif) dataKamera.renderPostProcessing = true;
+                }
             }
+
             RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight = Color.Lerp(ambientAsli, warnaAmbient, kekuatan);
+            if (volume != null) volume.weight = kekuatan;
             if (cahaya != null)
             {
                 cahaya.enabled = true;
@@ -144,7 +218,10 @@ public class AbilityDKV : AbilityBase
             efekTerpasang = false;
             RenderSettings.ambientMode = modeAsli;
             RenderSettings.ambientLight = ambientAsli;
+            if (volume != null) volume.weight = 0f;
             if (cahaya != null) cahaya.enabled = false;
+            if (dataKamera != null && nyalakanPostProcessingSaatAktif)
+                dataKamera.renderPostProcessing = postProcessingAsli;
         }
     }
 
