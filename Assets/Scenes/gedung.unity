@@ -22916,7 +22916,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9880a8c12fc33d47b6b563abee54839, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
-  kapasitas: 5
+  kapasitas: 12
   teksInventory: {fileID: 405405225}
   teksPesan: {fileID: 1340482374}
   panelInventory: {fileID: 410129023}

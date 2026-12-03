@@ -37,17 +37,32 @@ public class TangkapManager : MonoBehaviour
         Debug.Log("[Tangkap] Director dicatat");
 
         var hasil = RunSelesai.Akhiri(false);
-        if (teksHadiah != null)
-            teksHadiah.text = (string.IsNullOrEmpty(Alasan) ? "" : Alasan + "\n\n") + hasil.Ringkasan();
+
+        VarianAkhir varian = VarianAkhir.Tertangkap;
+        string deskripsi = "Stalker menemukanmu sebelum sempat bersembunyi.";
+        if (Alasan.StartsWith("Sanity habis"))
+        {
+            varian = VarianAkhir.SanityHabis;
+            deskripsi = "Pikiranmu runtuh dalam kegelapan.";
+        }
+        else if (Alasan.StartsWith("Contamination penuh"))
+        {
+            varian = VarianAkhir.Kontaminasi;
+            deskripsi = "Racun sudah menguasai tubuhmu.";
+        }
 
         foreach (var s in scriptDimatikan)
             if (s != null) s.enabled = false;
 
-        if (panelTertangkap != null) panelTertangkap.SetActive(true);
+        if (panelTertangkap != null) panelTertangkap.SetActive(false);
 
-        Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        // Panggil sebelum timeScale = 0, supaya waktu bertahan terbaca
+        HasilRunUI.Munculkan(varian, hasil, deskripsi, Ulangi, KeMenuUtama);
+
+        Time.timeScale = 0f;
     }
 
     // OnClick tombol Ulangi

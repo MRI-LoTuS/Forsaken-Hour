@@ -58,18 +58,27 @@ public class ForsakenClock : MonoBehaviour
         DirectorAI.CatatMenang();
 
         var hasil = RunSelesai.Akhiri(true);
-        if (teksHadiah != null) teksHadiah.text = hasil.Ringkasan();
 
         // Efek visual hanya untuk objek di scene, bukan aset prefab
         if (visual != null && visual.gameObject.scene.IsValid())
             visual.material.color = warnaMati;
 
-        if (panelMenang != null) panelMenang.SetActive(true);
+        if (panelMenang != null) panelMenang.SetActive(false);
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         foreach (var s in scriptDimatikan)
             if (s != null) s.enabled = false;
+
+        HasilRunUI.Munculkan(VarianAkhir.Menang, hasil,
+            "Cahaya pertama menyentuh gerbang kampus ITK.",
+            () =>
+            {
+                Time.timeScale = 1f;
+                selesai = false;
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            },
+            KeMenuUtama);
 
         Time.timeScale = 0f;
     }
@@ -83,6 +92,7 @@ public class ForsakenClock : MonoBehaviour
 
     void Pesan(string teks)
     {
+        HudData.Notif(teks);
         if (teksPesan == null) return;
         teksPesan.text = teks;
         timerPesan = 2f;

@@ -5,50 +5,82 @@ using UnityEngine.SceneManagement;
 public class MainMenuPanel : MenuPanel
 {
     [SerializeField] string namaSceneGame = "gedung";
+
+    [Header("Tujuan tombol (seret panel dari Hierarchy)")]
+    [SerializeField] MenuPanel panelNewRun;     // Study Program / Pilih Prodi
+    [SerializeField] MenuPanel panelShop;
+    [SerializeField] MenuPanel panelSettings;
+    [SerializeField] MenuPanel panelCredits;    // boleh kosong dulu
+
+    [Header("UI lama (tidak dipakai lagi, boleh dikosongkan)")]
     [SerializeField] TMP_Text teksCurrency;
     [SerializeField] TMP_Text teksProdi;
-    [SerializeField] MenuPanel panelShop;
     [SerializeField] TMP_Text teksLevel;
 
     public override void SaatDibuka()
     {
         PemberitahuUnlock.Periksa(panelShop);
     }
+
     void OnEnable()
     {
+        SembunyikanUILama();
         ProfileService.OnBerubah += Segarkan;
+        MainMenuUI.Tampil(this);
         Segarkan();
     }
 
     void OnDisable()
     {
         ProfileService.OnBerubah -= Segarkan;
+        MainMenuUI.Sembunyi();
+    }
+
+    // Anak panel lama disembunyikan. ConfirmDialog tidak disentuh.
+    void SembunyikanUILama()
+    {
+        foreach (Transform anak in transform)
+        {
+            if (anak.GetComponentInChildren<ConfirmDialog>(true) != null) continue;
+            anak.gameObject.SetActive(false);
+        }
     }
 
     void Segarkan()
     {
-        var p = ProfileService.Current;
-        var db = GameDatabase.Instance;
-
-        if (teksCurrency != null) teksCurrency.text = "Currency: " + p.currency;
-        if (teksLevel != null) teksLevel.text = Progresi.Ringkas();
-
-        if (teksProdi != null)
-        {
-            var prodi = db != null ? db.CariProdi(p.prodiTerpilih) : null;
-            teksProdi.text = "Prodi: " + (prodi != null ? prodi.namaTampil : "-");
-        }
+        MainMenuUI.Segarkan();
     }
 
-    // OnClick tombol Start Game
+    // ---------- Aksi tombol ----------
+    public void BukaNewRun()
+    {
+        // Kalau panel New Run belum dihubungkan, langsung mulai
+        if (panelNewRun == null) { Mulai(); return; }
+        BukaPanel(panelNewRun, "New Run");
+    }
+
+    public void BukaShop() { BukaPanel(panelShop, "Shop"); }
+    public void BukaSettings() { BukaPanel(panelSettings, "Settings"); }
+    public void BukaCredits() { BukaPanel(panelCredits, "Credits"); }
+
+    void BukaPanel(MenuPanel tujuan, string nama)
+    {
+        if (tujuan == null || MenuNavigator.Instance == null)
+        {
+            MainMenuUI.Pesan(nama + " belum dihubungkan di Inspector.");
+            return;
+        }
+        MenuNavigator.Instance.Buka(tujuan);
+    }
+
     public void Mulai()
     {
         GameSession.MulaiRun();
 
         if (GameSession.ProdiAktif == null)
         {
-            ConfirmDialog.Instance.Buka("Belum ada prodi",
-                "Pilih prodi dulu di menu Study Program.", null, "OK", null);
+            KonfirmasiUI.Buka("Belum ada prodi",
+                "Pilih prodi dulu di menu New Run.", "OK", null, null);
             return;
         }
 
@@ -56,11 +88,10 @@ public class MainMenuPanel : MenuPanel
         SceneManager.LoadScene(namaSceneGame);
     }
 
-    // OnClick tombol Keluar
     public void Keluar()
     {
-        ConfirmDialog.Instance.Buka("Keluar dari game?",
+        KonfirmasiUI.Buka("Keluar dari game?",
             "Progres sudah tersimpan otomatis.",
-            KeluarGame.Keluar, "Keluar", "Batal");
+            "Keluar", KeluarGame.Keluar, "Batal");
     }
 }

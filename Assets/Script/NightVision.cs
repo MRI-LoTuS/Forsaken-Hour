@@ -128,6 +128,7 @@ public class NightVision : MonoBehaviour
 
     void Status(string teks)
     {
+        HudData.Notif(teks);
         if (teksStatus == null) return;
         teksStatus.text = teks;
         timerStatus = 2f;
