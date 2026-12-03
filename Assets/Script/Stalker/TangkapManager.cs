@@ -6,6 +6,7 @@ public class TangkapManager : MonoBehaviour
 {
     public static TangkapManager Instance { get; private set; }
     public static bool selesai { get; private set; }
+    public static string Alasan = "";
 
     [SerializeField] GameObject panelTertangkap;
     [SerializeField] TMP_Text teksHadiah;
@@ -16,6 +17,7 @@ public class TangkapManager : MonoBehaviour
     {
         Instance = this;
         selesai = false;
+        Alasan = "";
         RunSelesai.Reset();
         if (panelTertangkap != null) panelTertangkap.SetActive(false);
     }
@@ -27,11 +29,16 @@ public class TangkapManager : MonoBehaviour
 
     public void Tangkap()
     {
-        if (selesai || ForsakenClock.selesai) return; 
+        Debug.Log("[Tangkap] dipanggil. selesai=" + selesai + ", clock=" + ForsakenClock.selesai);
+        if (selesai || ForsakenClock.selesai) return;
         selesai = true;
+        Debug.Log("[Tangkap] mulai proses");
+        DirectorAI.CatatKekalahan();
+        Debug.Log("[Tangkap] Director dicatat");
 
         var hasil = RunSelesai.Akhiri(false);
-        if (teksHadiah != null) teksHadiah.text = hasil.Ringkasan();
+        if (teksHadiah != null)
+            teksHadiah.text = (string.IsNullOrEmpty(Alasan) ? "" : Alasan + "\n\n") + hasil.Ringkasan();
 
         foreach (var s in scriptDimatikan)
             if (s != null) s.enabled = false;
@@ -55,5 +62,10 @@ public class TangkapManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(menuScene);
+    }
+    public void KalahKarena(string alasan)
+    {
+        Alasan = alasan;
+        Tangkap();
     }
 }
