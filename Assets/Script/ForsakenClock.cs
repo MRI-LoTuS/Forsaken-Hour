@@ -55,6 +55,7 @@ public class ForsakenClock : MonoBehaviour
     void Menang()
     {
         selesai = true;
+        DirectorAI.CatatMenang();
 
         var hasil = RunSelesai.Akhiri(true);
         if (teksHadiah != null) teksHadiah.text = hasil.Ringkasan();

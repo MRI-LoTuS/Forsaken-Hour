@@ -136,6 +136,28 @@ public class Inventory : MonoBehaviour
             SumberBaterai.Instance.IsiUlang(this, out hasil);
             Pesan(hasil);
         }
+        else if (nama == "Obat Penenang")
+        {
+            var st = StatusPemain.Instance;
+            if (st != null && st.sanity < 100f)
+            {
+                st.PulihkanSanity(40f);
+                Pakai(nama);
+                Pesan("Sanity pulih");
+            }
+            else Pesan("Sanity masih penuh");
+        }
+        else if (nama == "Pembersih")
+        {
+            var st = StatusPemain.Instance;
+            if (st != null && st.kontaminasi > 0f)
+            {
+                st.BersihkanKontaminasi(50f);
+                Pakai(nama);
+                Pesan("Contamination berkurang");
+            }
+            else Pesan("Tidak ada kontaminasi");
+        }
         else
         {
             Pesan(nama + " tidak bisa dipakai");

@@ -29,6 +29,7 @@ public class StalkerAI : MonoBehaviour
     [SerializeField] float waktuSelidik = 4f;
     [SerializeField] float kecepatanPutar = 60f;
     [SerializeField] float waktuMaksJalan = 12f;
+    float agresi = 1f;
 
     [Header("Hunt")]
     [SerializeField] float kecepatanKejar = 5.5f;
@@ -66,6 +67,30 @@ public class StalkerAI : MonoBehaviour
     public bool Tertidur { get { return tidur; } }
 
     public State StateSekarang { get { return state; } }
+
+    public float Agresi                     // <-- blok baru (langkah 2)
+    {
+        get { return agresi; }
+        set
+        {
+            value = Mathf.Max(0.1f, value);
+            if (Mathf.Approximately(value, agresi)) return;
+            float rasio = value / agresi;
+            agresi = value;
+            if (agent != null) agent.speed *= rasio;
+        }
+    }
+
+    // Dipakai Director AI: hanya saat patroli, supaya tidak mengganggu kejaran.
+    public bool PindahkanKe(Vector3 posisi)
+    {
+        if (state != State.Patrol) return false;
+        if (!NavMesh.SamplePosition(posisi, out NavMeshHit hit, 3f, NavMesh.AllAreas)) return false;
+
+        agent.Warp(hit.position);
+        Ganti(State.Patrol);
+        return true;
+    }
 
     void Awake()
     {
@@ -154,6 +179,7 @@ public class StalkerAI : MonoBehaviour
         if (catatState && baru != state)
             Debug.Log("Stalker: " + state + " -> " + baru);
 
+        if (baru == State.Hunt && state != State.Hunt) StatusPemain.Kejut(8f);
         state = baru;
         mulaiState = Time.time;
         sudahSampai = false;
@@ -163,7 +189,7 @@ public class StalkerAI : MonoBehaviour
         switch (baru)
         {
             case State.Patrol:
-                agent.speed = kecepatanPatroli;
+                agent.speed = kecepatanPatroli * agresi;
                 jedaSisa = jedaDiTitik;
                 indeks = IndeksTerdekat();
                 if (titikPatroli != null && titikPatroli.Length > 0)
@@ -171,17 +197,17 @@ public class StalkerAI : MonoBehaviour
                 break;
 
             case State.Investigate:
-                agent.speed = kecepatanSelidik;
+                agent.speed = kecepatanSelidik * agresi;
                 agent.SetDestination(titikTujuan);
                 break;
 
             case State.Hunt:
-                agent.speed = kecepatanKejar;
+                agent.speed = kecepatanKejar * agresi;
                 terakhirLihat = Time.time;
                 break;
 
             case State.LostTrack:
-                agent.speed = kecepatanLostTrack;
+                agent.speed = kecepatanLostTrack * agresi;
                 agent.SetDestination(posisiTerakhir);
                 break;
 
