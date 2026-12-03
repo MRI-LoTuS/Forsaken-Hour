@@ -47,6 +47,18 @@ MonoBehaviour:
   namaAbility: Ability
   cooldown: 10
   pengurangPerDetik: 5
-  warnaCahaya: {r: 0.45, g: 1, b: 0.55, a: 1}
-  jangkauanCahaya: 30
-  intensitasCahaya: 1.5
+  profilKustom: {fileID: 0}
+  nyalakanPostProcessingSaatAktif: 1
+  warnaFilter: {r: 0.55, g: 1, b: 0.72, a: 1}
+  eksposur: 1
+  kontras: 15
+  saturasi: -70
+  vignetteIntensitas: 0.45
+  bloomIntensitas: 0.8
+  warnaAmbient: {r: 0.16, g: 0.26, b: 0.24, a: 1}
+  warnaCahaya: {r: 0.55, g: 1, b: 0.8, a: 1}
+  intensitasCahaya: 3
+  jangkauanCahaya: 28
+  sudutLuar: 85
+  sudutDalam: 35
+  kecepatanFade: 5

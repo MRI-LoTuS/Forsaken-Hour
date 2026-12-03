@@ -58,6 +58,12 @@ public class StalkerAI : MonoBehaviour
     Vector3 posisiTerakhir;
     float akhirTerpaku;
     bool terpaku;
+    float akhirTidur;
+    float kebalSampai;
+    bool tidur;
+    Color warnaAsli;
+
+    public bool Tertidur { get { return tidur; } }
 
     public State StateSekarang { get { return state; } }
 
@@ -90,6 +96,16 @@ public class StalkerAI : MonoBehaviour
         {
             if (agent.isOnNavMesh) agent.isStopped = true;
             return;
+        }
+
+        if (tidur)
+        {
+            if (Time.time < akhirTidur)
+            {
+                if (agent.isOnNavMesh) agent.isStopped = true;
+                return;
+            }
+            Bangun();
         }
 
         if (terpaku)
@@ -268,6 +284,7 @@ public class StalkerAI : MonoBehaviour
     // Dipanggil flash Teknik Elektro: Stalker berhenti, lalu mencari-cari di sekitarnya.
     public void Terpaku(float durasi)
     {
+        if (tidur) return;
         if (state == State.Catch || TangkapManager.selesai || ForsakenClock.selesai) return;
 
         akhirTerpaku = Time.time + durasi;
@@ -277,11 +294,40 @@ public class StalkerAI : MonoBehaviour
         agent.isStopped = true;
     }
 
+    // Dipanggil asap Teknik Kimia. Stalker tidur, tidak bisa menangkap, lalu bangun dan mencari-cari.
+    public void Tidur(float durasi, float kebal = 4f)
+    {
+        if (tidur || state == State.Catch || TangkapManager.selesai || ForsakenClock.selesai) return;
+        if (Time.time < kebalSampai) return;   // baru bangun: kebal sebentar agar tidak dikunci terus
+
+        tidur = true;
+        terpaku = false;
+        akhirTidur = Time.time + durasi;
+        kebalSampai = akhirTidur + kebal;
+        if (agent.isOnNavMesh) agent.isStopped = true;
+        WarnaTidur(true);
+    }
+
+    void Bangun()
+    {
+        tidur = false;
+        WarnaTidur(false);
+        posisiTerakhir = transform.position;
+        Ganti(State.LostTrack);
+    }
+
+    void WarnaTidur(bool nilai)
+    {
+        if (visual == null) return;
+        if (nilai) { warnaAsli = visual.material.color; visual.material.color = new Color(0.25f, 0.3f, 0.6f); }
+        else visual.material.color = warnaAsli;
+    }
 
     // ---------- Pendengaran ----------
 
     void DengarSuara(Vector3 posisi, float radius)
     {
+        if (tidur) return;
         if (state == State.Hunt || state == State.Catch) return;
         if (TangkapManager.selesai) return;
 

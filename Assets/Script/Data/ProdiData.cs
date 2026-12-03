@@ -12,4 +12,6 @@ public class ProdiData : ScriptableObject
     public bool terbukaAwal;
     public int hargaUnlock = 500;
     public GameObject abilityPrefab;
+    public int levelSyarat;
+    public string ruangAwal;
 }

@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
+using UnityEditor;
 using UnityEngine;
 
 public static class ProfileService
@@ -170,6 +171,7 @@ public static class ProfileService
     public static bool BukaProdi(ProdiData prodi)
     {
         if (prodi == null || ProdiTerbuka(prodi.id)) return false;
+        if (Progresi.Level() < prodi.levelSyarat) return false;
         if (Current.currency < prodi.hargaUnlock) return false;
 
         Current.currency -= prodi.hargaUnlock;
@@ -196,6 +198,7 @@ public static class ProfileService
     public static bool BeliKosmetik(CosmeticData k)
     {
         if (k == null || MemilikiKosmetik(k.id)) return false;
+        if (Progresi.Level() < k.levelSyarat) return false;
         if (Current.currency < k.harga) return false;
 
         Current.currency -= k.harga;
