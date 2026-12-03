@@ -271,6 +271,7 @@ public class StatusPemain : MonoBehaviour
             {
                 sumberSekali.panStereo = Random.Range(-0.8f, 0.8f);
                 sumberSekali.PlayOneShot(klipBisikan, 0.5f);
+                Subtitle.Tampil("[Bisikan]");
                 timerBisikan = Random.Range(6f, 14f);
             }
         }
@@ -282,6 +283,7 @@ public class StatusPemain : MonoBehaviour
             {
                 sumberSekali.panStereo = Random.Range(-1f, 1f);
                 sumberSekali.PlayOneShot(klipLangkah, 0.6f);   // suara palsu: Stalker tidak mendengarnya
+                Subtitle.Tampil("[Langkah kaki]");
                 timerLangkah = Random.Range(10f, 25f);
             }
         }
@@ -331,17 +333,40 @@ public class StatusPemain : MonoBehaviour
     {
         if (Event.current.type != EventType.Repaint) return;
         if (teksVinyet == null) return;
+        if (TangkapManager.selesai || ForsakenClock.selesai) return;
 
         GUI.depth = 10;
         var layar = new Rect(0, 0, Screen.width, Screen.height);
 
+        // Sanity rendah: vinyet ungu, berdenyut
         // Sanity rendah: vinyet merah, berdenyut
+        // Sanity rendah: vinyet merah, berdenyut
+        // Sanity rendah: vinyet, berdenyut
         float s = Mathf.Clamp01((60f - sanity) / 60f);
         if (s > 0f)
         {
-            float denyut = 1f + 0.15f * Mathf.Sin(Time.unscaledTime * (2f + 5f * s));
-            GUI.color = new Color(0.35f, 0f, 0f, Mathf.Clamp01(s * 0.9f * denyut));
+            float amp = PengaturanGameplay.KurangiKedip ? 0.03f : 0.15f;
+            float denyut = 1f + amp * Mathf.Sin(Time.unscaledTime * (2f + 5f * s));
+            GUI.color = new Color(0.35f, 0f, 0f,        // ganti angka bila warna lama ungu
+                Mathf.Clamp01(s * 0.9f * denyut * PengaturanGameplay.FaktorVinyet));
             GUI.DrawTexture(layar, teksVinyet);
+        }
+
+        // Sanity sangat rendah: kilatan gelap di tepi kiri dan kanan.
+        // Dimatikan bila Reduce Flicker aktif.
+        if (sisaKilatan > 0f && !PengaturanGameplay.KurangiKedip)
+        {
+            float lebar = Screen.width * 0.12f;
+            GUI.color = new Color(0f, 0f, 0f, 0.85f);
+            GUI.DrawTexture(new Rect(0, 0, lebar, Screen.height), teksPutih);
+            GUI.DrawTexture(new Rect(Screen.width - lebar, 0, lebar, Screen.height), teksPutih);
+        }
+
+        // Kejut: kilat merah singkat
+        if (kilat > 0f)
+        {
+            GUI.color = new Color(0.5f, 0f, 0f, kilat * (PengaturanGameplay.KurangiKedip ? 0.15f : 0.5f));
+            GUI.DrawTexture(layar, teksPutih);
         }
 
         // Sanity sangat rendah: kilatan gelap di tepi kiri dan kanan (di bawah sepertiga layar)
@@ -370,7 +395,6 @@ public class StatusPemain : MonoBehaviour
             GUI.DrawTexture(layar, teksVinyet);
         }
 
-        GambarHud();
         GUI.color = Color.white;
     }
 

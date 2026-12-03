@@ -32,6 +32,17 @@ public class PlayerProfile
     public int resolusiIndex = -1;
     public bool layarPenuh = true;
     public bool sudahLihatPeringatan = false;
+    public float volumeAmbience = 0.5f;
+    public float volumeSuaraNpc = 0.7f;
+    public bool invertY = false;
+    public int kualitas = 1;            // 0 Low, 1 Medium, 2 High
+    public bool vsync = true;
+    public float kecerahan = 0.5f;
+    public bool kurangiGetar = false;
+    public bool kurangiKedip = false;
+    public int modeButaWarna = 0;      // 0 Off, 1 Protan, 2 Deutan, 3 Tritan
+    public bool subtitle = false;
+    public float intensitasVinyet = 0.7f;
 
     public string tandaTangan = "";
 }

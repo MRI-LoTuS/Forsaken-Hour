@@ -40,7 +40,7 @@ public class PanelLampu : MonoBehaviour
             }
             else if (sisaNyala < 4f)
             {
-                AturLampu(((int)(sisaNyala * 6f) % 2) == 1);   // berkedip sebelum mati
+                AturLampu(PengaturanGameplay.KurangiKedip || ((int)(sisaNyala * 6f) % 2) == 1);
             }
         }
     }
