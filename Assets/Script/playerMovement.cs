@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 
 public class playerMovement : MonoBehaviour
 {
+    // FR-25: pengali kecepatan dari ability (mis. membawa laptop Informatika). 1 = normal.
+    public static float PengaliKecepatan = 1f;
     [Header("Speed")]
     [SerializeField] private float walkSpeed = 5f;
     [SerializeField] private float runSpeed = 8f;
@@ -93,6 +95,12 @@ public class playerMovement : MonoBehaviour
         sprintAction.action.performed -= OnSprintPerformed;
         sprintAction.action.canceled -= OnSprintCanceled;
         sprintAction.action.Disable();
+
+        // Bersihkan input agar pemain tidak "meluncur" saat dinyalakan lagi (laptop Informatika)
+        _moveInput = Vector2.zero;
+        _crouchHeld = false;
+        _sprintHeld = false;
+        _jumpRequested = false;
     }
 
     // Fungsi callback saat tombol movement ditekan
@@ -222,7 +230,7 @@ public class playerMovement : MonoBehaviour
 
 
 
-        float currentSpeed = GetCurrentSpeed();
+        float currentSpeed = GetCurrentSpeed() * PengaliKecepatan;
 
         if (_jumpRequested && isGrounded && !_isCrouching)
             _verticalVelocity.y = MathF.Sqrt(jumpHeight * -2f * gravity);

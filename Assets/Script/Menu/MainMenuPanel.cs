@@ -7,7 +7,13 @@ public class MainMenuPanel : MenuPanel
     [SerializeField] string namaSceneGame = "gedung";
     [SerializeField] TMP_Text teksCurrency;
     [SerializeField] TMP_Text teksProdi;
+    [SerializeField] MenuPanel panelShop;
+    [SerializeField] TMP_Text teksLevel;
 
+    public override void SaatDibuka()
+    {
+        PemberitahuUnlock.Periksa(panelShop);
+    }
     void OnEnable()
     {
         ProfileService.OnBerubah += Segarkan;
@@ -25,6 +31,7 @@ public class MainMenuPanel : MenuPanel
         var db = GameDatabase.Instance;
 
         if (teksCurrency != null) teksCurrency.text = "Currency: " + p.currency;
+        if (teksLevel != null) teksLevel.text = Progresi.Ringkas();
 
         if (teksProdi != null)
         {
