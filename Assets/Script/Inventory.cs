@@ -67,7 +67,7 @@ public class Inventory : MonoBehaviour
     void OnInventory(InputAction.CallbackContext context)
     {
         if (PauseMenu.isPaused || ForsakenClock.selesai
-        || TangkapManager.selesai || PemainSembunyi.Bersembunyi) return;
+            || TangkapManager.selesai || PemainSembunyi.Bersembunyi || DialogUI.Terbuka) return;
         if (terbuka) Tutup();
         else Buka();
     }
@@ -101,11 +101,13 @@ public class Inventory : MonoBehaviour
         if (isi.Count >= kapasitas)
         {
             Pesan("Inventory penuh");
+            Suara.Putar("item_inventory_full");
             return false;
         }
         isi.Add(nama);
         Refresh();
         Pesan("Mengambil " + nama);
+        Suara.Putar("item_pickup");
         return true;
     }
 
@@ -143,6 +145,7 @@ public class Inventory : MonoBehaviour
     {
         if (!isi.Remove(nama)) return;
         Pesan("Membuang " + nama);
+        Suara.Putar("item_throw");
         Refresh();
     }
 

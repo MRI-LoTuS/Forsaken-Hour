@@ -18,6 +18,7 @@ public class CctvTitik : MonoBehaviour
 
     public string NamaLokasi { get { return namaLokasi; } }
     public bool Aktif { get { return aktif; } }
+    public Camera Kamera { get { return kam; } }
 
     public void Aktifkan()
     {

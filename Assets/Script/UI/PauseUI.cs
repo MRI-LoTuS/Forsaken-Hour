@@ -129,7 +129,7 @@ public class PauseUI : MonoBehaviour
             if (timerPesan <= 0f) teksPesan.text = "";
         }
 
-        if (KonfirmasiUI.Tampil || EventSystem.current == null) return;
+        if (KonfirmasiUI.Tampil || PengaturanDiGame.Terbuka || EventSystem.current == null) return;
         var sel = EventSystem.current.currentSelectedGameObject;
         if (sel != tombolResume.gameObject && sel != tombolSettings.gameObject && sel != tombolMenu.gameObject)
             Pilih(tombolResume);

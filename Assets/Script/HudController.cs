@@ -221,7 +221,7 @@ public class HudController : MonoBehaviour
         Atur(tLokasi, HudData.Lokasi + (HudData.Lantai > 0 ? "  ·  LANTAI " + HudData.Lantai : ""));
         Atur(tLevel, "LEVEL " + RunSelesai.GedungSaatIni);
         Atur(tObjektif, Objektif());
-        Atur(tPrompt, HudData.Prompt);
+        Atur(tPrompt, string.IsNullOrEmpty(HudData.PromptNpc) ? HudData.Prompt : HudData.PromptNpc);
 
         var km = KeyManager.Instance;
         int kunci = km != null ? km.Terkumpul : 0;

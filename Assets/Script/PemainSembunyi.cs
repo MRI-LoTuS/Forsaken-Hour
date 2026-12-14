@@ -95,6 +95,7 @@ public class PemainSembunyi : MonoBehaviour
         controller.enabled = false;
         transform.SetPositionAndRotation(tempat.TitikSembunyi.position, tempat.TitikSembunyi.rotation);
         tempat.SaatMasuk();
+        Suara.Putar(NamaSuaraSembunyi(tempat) + "_enter");
     }
 
     void Keluar()
@@ -110,5 +111,12 @@ public class PemainSembunyi : MonoBehaviour
 
         Bersembunyi = false;
         tempat.SaatKeluar();
+        Suara.Putar(NamaSuaraSembunyi(tempat) + "_exit");
+    }
+    static string NamaSuaraSembunyi(TempatSembunyi t)
+    {
+        string n = t.namaTempat.ToLower();
+        bool bawah = n.Contains("kolong") || n.Contains("meja") || n.Contains("bawah");
+        return bawah ? "hide_under" : "hide_locker";
     }
 }

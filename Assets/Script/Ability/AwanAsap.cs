@@ -16,6 +16,8 @@ public class AwanAsap : MonoBehaviour
     readonly Dictionary<StalkerAI, float> paparan = new Dictionary<StalkerAI, float>();
 
     static Texture2D teksturAsap;
+    public float Sisa { get { return sisa; } }
+    public bool Aktif { get { return !berakhir; } }
 
     public static AwanAsap Buat(Vector3 posisi, float radius, float durasi, float waktuTidur, float durasiTidur,
                                 float biayaDetik, SumberBaterai baterai, Action<string> lapor, AudioClip suaraTidur)
@@ -58,7 +60,9 @@ public class AwanAsap : MonoBehaviour
 
     void CekStalker(float dt)
     {
-        foreach (var s in UnityEngine.Object.FindObjectsByType<StalkerAI>(FindObjectsSortMode.None))
+        var semua = UnityEngine.Object.FindObjectsByType<StalkerAI>(FindObjectsSortMode.None);
+
+        foreach (var s in semua)
         {
             if (s.Tertidur) { paparan.Remove(s); continue; }
 
@@ -71,6 +75,8 @@ public class AwanAsap : MonoBehaviour
             if (didalam) p += dt;
             else p = Mathf.Max(0f, p - dt * 0.5f);
             paparan[s] = p;
+            Debug.Log("[Asap] jarak=" + d.magnitude.ToString("F1") + "/" + radius + "  dY=" + selisihY.ToString("F1")
+          + "  paparan=" + p.ToString("F2") + "/" + waktuTidur + "  didalam=" + didalam);
 
             if (p >= waktuTidur)
             {
@@ -107,18 +113,18 @@ public class AwanAsap : MonoBehaviour
         main.loop = true;
         main.startLifetime = new ParticleSystem.MinMaxCurve(3f, 4.5f);
         main.startSpeed = new ParticleSystem.MinMaxCurve(0.1f, 0.5f);
-        main.startSize = new ParticleSystem.MinMaxCurve(2.5f, 4f);
+        main.startSize = new ParticleSystem.MinMaxCurve(radius * 0.7f, radius * 1.1f);
         main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
         main.startColor = new Color(0.78f, 0.85f, 0.8f, 0.45f);
         main.simulationSpace = ParticleSystemSimulationSpace.World;
-        main.maxParticles = 150;
+        main.maxParticles = 300;
 
         var em = asap.emission;
-        em.rateOverTime = 30f;
+        em.rateOverTime = 50f;
 
         var sh = asap.shape;
         sh.shapeType = ParticleSystemShapeType.Sphere;
-        sh.radius = radius * 0.6f;
+        sh.radius = radius * 0.75f;
 
         var warna = asap.colorOverLifetime;
         warna.enabled = true;

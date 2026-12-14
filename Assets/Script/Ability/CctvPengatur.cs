@@ -6,6 +6,7 @@ using UnityEngine;
 public class CctvPengatur : MonoBehaviour
 {
     public static readonly List<CctvTitik> Aktif = new List<CctvTitik>();
+    public static readonly List<CctvTitik> Semua = new List<CctvTitik>();   // semua kandidat, untuk daftar di layar
 
     [SerializeField] Transform indukTitik;       // induk semua CctvTitik kandidat
     [SerializeField] int jumlah = 4;
@@ -15,6 +16,7 @@ public class CctvPengatur : MonoBehaviour
     void Start()
     {
         Aktif.Clear();
+        Semua.Clear();
 
         if (GameSession.ProdiAktif == null) GameSession.MulaiRun();
         var prodi = GameSession.ProdiAktif;
@@ -27,6 +29,8 @@ public class CctvPengatur : MonoBehaviour
         }
 
         var kandidat = new List<CctvTitik>(indukTitik.GetComponentsInChildren<CctvTitik>());
+        Semua.AddRange(kandidat);
+
         for (int i = kandidat.Count - 1; i > 0; i--)   // acak urutan (Fisher-Yates)
         {
             int j = Random.Range(0, i + 1);
@@ -60,5 +64,6 @@ public class CctvPengatur : MonoBehaviour
     void OnDestroy()
     {
         Aktif.Clear();
+        Semua.Clear();
     }
 }

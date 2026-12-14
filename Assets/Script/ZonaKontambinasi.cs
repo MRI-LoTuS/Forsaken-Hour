@@ -22,7 +22,8 @@ public class ZonaKontaminasi : MonoBehaviour
 
     public bool Berisi(Vector3 titik)
     {
-        return col != null && col.bounds.Contains(titik);
+        if (col == null) return false;
+        return (col.ClosestPoint(titik) - titik).sqrMagnitude < 0.0001f;
     }
 
     void OnDrawGizmos()
