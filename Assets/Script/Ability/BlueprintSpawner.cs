@@ -6,10 +6,12 @@ using UnityEngine.AI;
 public class BlueprintSpawner : MonoBehaviour
 {
     [SerializeField] GameObject prefabBlueprint;
-    [SerializeField] Transform indukTitik;          // induk semua titik kandidat
+    [SerializeField] bool pakaiSemuaTitikItem = true;   // acak dari semua TitikAcak jenis Item
+    [SerializeField] Transform indukTitik;              // cadangan bila titik Item tidak ada
     [SerializeField] string idProdi = "arsitek";
-    [SerializeField] bool cekNavMesh = true;        // NFR-09: titik harus bisa dijangkau
+    [SerializeField] bool cekNavMesh = true;            // NFR-09: titik harus bisa dijangkau
     [SerializeField] float jarakCekNavMesh = 1.5f;
+    [SerializeField] float jarakBebasItem = 1.5f;       // lewati titik yang sudah ada item di dekatnya
 
     void Start()
     {
@@ -17,25 +19,40 @@ public class BlueprintSpawner : MonoBehaviour
         var prodi = GameSession.ProdiAktif;
         if (prodi == null || prodi.id != idProdi) return;
 
-        if (prefabBlueprint == null || indukTitik == null)
+        if (prefabBlueprint == null)
         {
-            Debug.LogWarning("BlueprintSpawner: Prefab Blueprint atau Induk Titik belum diisi");
+            Debug.LogWarning("BlueprintSpawner: Prefab Blueprint belum diisi");
             return;
         }
 
-        var semua = new List<Transform>();
-        var valid = new List<Transform>();
-        foreach (Transform t in indukTitik)
+        if (indukTitik == null)
         {
-            semua.Add(t);
-            if (!cekNavMesh || NavMesh.SamplePosition(t.position, out NavMeshHit hit, jarakCekNavMesh, NavMesh.AllAreas))
-                valid.Add(t);
+            var g = GameObject.Find("TitikBlueprint");
+            if (g != null) indukTitik = g.transform;
+        }
+
+        Physics.SyncTransforms();
+
+        var kandidat = new List<Transform>();
+        if (pakaiSemuaTitikItem)
+            foreach (var t in FindObjectsByType<TitikAcak>(FindObjectsSortMode.None))
+                if (t.jenis == JenisTitik.Item) kandidat.Add(t.transform);
+
+        if (kandidat.Count == 0 && indukTitik != null)
+            foreach (Transform t in indukTitik) kandidat.Add(t);
+
+        var valid = new List<Transform>();
+        foreach (var t in kandidat)
+        {
+            if (cekNavMesh && !NavMesh.SamplePosition(t.position, out NavMeshHit h, jarakCekNavMesh, NavMesh.AllAreas)) continue;
+            if (ItemDekat(t.position)) continue;
+            valid.Add(t);
         }
 
         if (valid.Count == 0)
         {
-            Debug.LogWarning("BlueprintSpawner: tidak ada titik di NavMesh, memakai semua titik");
-            valid = semua;
+            Debug.LogWarning("BlueprintSpawner: tidak ada titik valid (" + kandidat.Count + " kandidat). Memakai kandidat apa adanya.");
+            valid = kandidat;
         }
         if (valid.Count == 0)
         {
@@ -56,6 +73,14 @@ public class BlueprintSpawner : MonoBehaviour
 
         p.namaItem = "Blueprint";
         p.khusus = JenisKhusus.Blueprint;
-        Debug.Log("Blueprint ditempatkan di: " + pilih.name);
+        Debug.Log("Blueprint ditempatkan di: " + pilih.name + " " + pilih.position.ToString("F1")
+                  + " (dari " + valid.Count + " titik valid)");
+    }
+
+    bool ItemDekat(Vector3 pos)
+    {
+        foreach (var c in Physics.OverlapSphere(pos, jarakBebasItem))
+            if (c.GetComponentInParent<Pickup>() != null) return true;
+        return false;
     }
 }

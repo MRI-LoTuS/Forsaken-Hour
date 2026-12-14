@@ -16,9 +16,9 @@ public class HudController : MonoBehaviour
 
     // ---------- Warna dari Figcraft ----------
     static Color W(int r, int g, int b, float a = 1f) { return new Color(r / 255f, g / 255f, b / 255f, a); }
-    static readonly Color Krem = W(0xEB, 0xE6, 0xD2);
-    static readonly Color AbuHijau = W(0x8F, 0xA3, 0x9F);
-    static readonly Color TeksObjektif = W(0xCF, 0xD8, 0xDA);
+    static readonly Color Krem = Color.white;
+    static readonly Color AbuHijau = Color.white;
+    static readonly Color TeksObjektif = Color.white;
     static readonly Color Emas = W(0xE9, 0xDD, 0x9A);
     static readonly Color WarnaKontam = W(0x7F, 0x8F, 0x2A);
     static readonly Color BateraiHijau = W(0x9E, 0xE6, 0x8C);
@@ -126,7 +126,7 @@ public class HudController : MonoBehaviour
         // kanan atas
         var cur = Panel(akar, "Currency Run", Jangkar.KananAtas, 1632, 52, 224, 48, 4f, Kaca, 1f, GarisKaca);
         Teks(Tempat(cur, "Label", Jangkar.KiriAtas, 18, 16, 60, 17), "RUN", 14, AbuHijau, false, TextAlignmentOptions.TopLeft, 2f);
-        tCurrency = Teks(Tempat(cur, "Nilai", Jangkar.KiriAtas, 80, 9, 126, 31), "0", 26, Emas, true, TextAlignmentOptions.TopRight, 0f);
+        tCurrency = Teks(Tempat(cur, "Nilai", Jangkar.KiriAtas, 80, 9, 126, 31), "0", 26, Color.white, true, TextAlignmentOptions.TopRight, 0f);
 
         panelJam = Panel(akar, "Jam Forsaken", Jangkar.KananAtas, 1632, 108, 224, 48, 4f, Kaca, 1f, GarisKaca);
         Teks(Tempat(panelJam, "Label", Jangkar.KiriAtas, 18, 16, 60, 17), "JAM", 14, AbuHijau, false, TextAlignmentOptions.TopLeft, 2f);

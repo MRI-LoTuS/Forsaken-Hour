@@ -107,7 +107,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
   namaItem: Blueprint
   adalahKunci: 0
-  khusus: 0
+  khusus: 2
 --- !u!65 &-46755633615375695
 BoxCollider:
   m_ObjectHideFlags: 0

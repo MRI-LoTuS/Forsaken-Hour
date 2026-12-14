@@ -14,6 +14,7 @@ public class Interactor : MonoBehaviour
     ForsakenClock jam;
     PanelLampu panel;
     Pintu pintu;
+    Trapdoor trap;                                    
 
 
     void OnEnable()
@@ -45,6 +46,7 @@ public class Interactor : MonoBehaviour
         jam = null;
         panel = null;
         pintu = null;
+        trap = null;                                   
 
         if (!Terblokir())
         {
@@ -62,6 +64,7 @@ public class Interactor : MonoBehaviour
                 jam = h.collider.GetComponentInParent<ForsakenClock>();
                 panel = h.collider.GetComponentInParent<PanelLampu>();
                 pintu = h.collider.GetComponentInParent<Pintu>();
+                trap = h.collider.GetComponentInParent<Trapdoor>();
 
                 break;   // hanya objek pertama yang terkena
             }
@@ -71,6 +74,7 @@ public class Interactor : MonoBehaviour
         if (jam != null) prompt = jam.TeksPrompt();
         else if (panel != null) prompt = panel.TeksPrompt();
         else if (pintu != null) prompt = pintu.TeksPrompt();
+        else if (trap != null) prompt = trap.TeksPrompt();
         else if (target != null) prompt = "[F] Ambil " + target.namaItem;
         else prompt = "";
 
@@ -97,6 +101,11 @@ public class Interactor : MonoBehaviour
         if (pintu != null)
         {
             pintu.Interaksi(transform.position);
+            return;
+        }
+        if (trap != null)                                     
+        {
+            trap.Pakai(transform);
             return;
         }
 

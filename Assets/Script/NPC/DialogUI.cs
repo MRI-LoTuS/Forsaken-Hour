@@ -145,7 +145,7 @@ public class DialogUI : MonoBehaviour
 
         var panel = new GameObject("Panel", typeof(RectTransform), typeof(Image), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
         panel.transform.SetParent(root.transform, false);
-        panel.GetComponent<Image>().color = new Color(0.04f, 0.04f, 0.06f, 0.94f);
+        panel.GetComponent<Image>().color = new Color(0.04f, 0.04f, 0.06f, 0.97f);   
         var rt = panel.GetComponent<RectTransform>();
         rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);
         rt.pivot = new Vector2(0.5f, 0f);
@@ -158,7 +158,7 @@ public class DialogUI : MonoBehaviour
         vl.childForceExpandWidth = true; vl.childForceExpandHeight = false;
         panel.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-        teksNama = Teks(panel.transform, 30, new Color(1f, 0.85f, 0.4f));
+        teksNama = Teks(panel.transform, 30, Color.white);                           
         teksNama.fontStyle = FontStyles.Bold;
         teksIsi = Teks(panel.transform, 28, Color.white);
 

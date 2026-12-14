@@ -1,0 +1,173 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &62228713922736789
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -400.00342
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 37.241917
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 111.17381
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.033012923
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.00056421396
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9993089
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.017078891
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -1.954
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 176.214
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0.129
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      propertyPath: m_Name
+      value: Penjaga_Kantin
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 589569079391483515}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5015115487539858481}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 721141361118752810}
+  m_SourcePrefab: {fileID: 100100000, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+--- !u!1 &872710409536966596 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4eb951c4c6faa1541967db85629e2c0b, type: 3}
+  m_PrefabInstance: {fileID: 62228713922736789}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &589569079391483515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 872710409536966596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 377cc617879e8434fb73e97bf62cdc0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PenjagaKantin
+  namaNpc: Penjaga Kantin
+  jarak: 10
+  sudutHadap: 360
+  aksiInteraksi: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  dagangan:
+  - nama: Baterai
+    penjelasan: Mengisi ulang alat yang memakai baterai. Hanya berguna untuk prodi
+      tertentu.
+    harga: 2
+    stok: 2
+  - nama: Obat Penenang
+    penjelasan: Memulihkan 40 sanity. Pakai saat penglihatanmu mulai aneh.
+    harga: 3
+    stok: 2
+  - nama: Pembersih
+    penjelasan: Mengurangi 50 kontaminasi. Pakai setelah kau menginjak genangan hijau.
+    harga: 3
+    stok: 2
+  nilaiItem:
+  - nama: Baterai
+    nilai: 3
+  - nama: Obat Penenang
+    nilai: 3
+  - nama: Pembersih
+    nilai: 3
+  - nama: Senter
+    nilai: 3
+  - nama: Alat Suara
+    nilai: 3
+  - nama: Permen Tablet
+    nilai: 2
+  - nama: Kopi Kaleng
+    nilai: 2
+  - nama: Kaleng Kosong
+    nilai: 1
+  - nama: Batu
+    nilai: 1
+--- !u!136 &5015115487539858481
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 872710409536966596}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.34180483
+  m_Height: 1.7140734
+  m_Direction: 1
+  m_Center: {x: -0.064505436, y: 0.77010393, z: -0.093689606}
+--- !u!114 &721141361118752810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 872710409536966596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c37d005ff5b2524ea029969911e09b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IdleSederhana
+  napas: 0.012
+  kecepatanNapas: 1.4
+  goyang: 1.2
+  kecepatanGoyang: 0.7
