@@ -20,8 +20,10 @@ public class Inventory : MonoBehaviour
 
     public static bool terbuka { get; private set; }
 
-    readonly List<string> isi = new List<string>();
+    static readonly List<string> isi = new List<string>();
     public IReadOnlyList<string> Isi { get { return isi; } }
+
+    public static void Kosongkan() { isi.Clear(); }
     float timerPesan;
 
     void Start()

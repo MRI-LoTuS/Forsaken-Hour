@@ -85,7 +85,7 @@ public class MainMenuPanel : MenuPanel
         }
 
         Time.timeScale = 1f;
-        SceneManager.LoadScene(namaSceneGame);
+        PemilihGedung.Muat();
     }
 
     public void Keluar()

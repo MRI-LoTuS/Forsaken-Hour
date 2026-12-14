@@ -94,6 +94,17 @@ public class StalkerAI : MonoBehaviour
         return true;
     }
 
+    // Dipanggil sekali oleh LevelStalker saat scene mulai.
+    public void TerapkanLevel(float kecepatan, float lihat, float dengar)
+    {
+        kecepatanPatroli *= kecepatan;
+        kecepatanSelidik *= kecepatan;
+        kecepatanKejar *= kecepatan;
+        kecepatanLostTrack *= kecepatan;
+        jarakLihat *= lihat;
+        pengaliPendengaran *= dengar;
+    }
+
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();

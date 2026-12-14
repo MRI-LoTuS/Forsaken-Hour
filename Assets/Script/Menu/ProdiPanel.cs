@@ -78,6 +78,6 @@ public class ProdiPanel : MenuPanel
         }
 
         Time.timeScale = 1f;
-        SceneManager.LoadScene(namaSceneGame);
+        SceneManager.LoadScene(RunProgress.SceneSekarang);
     }
 }

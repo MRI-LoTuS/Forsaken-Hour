@@ -5,6 +5,7 @@ public static class GameSession
     // Dipanggil saat tombol Mulai ditekan
     public static void MulaiRun()
     {
+        RunProgress.Mulai();
         var db = GameDatabase.Instance;
         var profil = ProfileService.Current;
 

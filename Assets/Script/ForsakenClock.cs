@@ -55,6 +55,15 @@ public class ForsakenClock : MonoBehaviour
     void Menang()
     {
         selesai = true;
+        if (!RunProgress.Terakhir)
+        {
+            // Pindah ke gedung berikutnya. Hadiah baru diberikan di akhir run.
+            int kunciIni = KeyManager.Instance != null ? KeyManager.Instance.Terkumpul : 0;
+            RunProgress.Lanjut(kunciIni);
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(RunProgress.SceneSekarang);
+            return;
+        }
         DirectorAI.CatatMenang();
 
         var hasil = RunSelesai.Akhiri(true);
@@ -76,7 +85,8 @@ public class ForsakenClock : MonoBehaviour
             {
                 Time.timeScale = 1f;
                 selesai = false;
-                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                RunProgress.Mulai();
+                SceneManager.LoadScene(RunProgress.SceneAwal);
             },
             KeMenuUtama);
 

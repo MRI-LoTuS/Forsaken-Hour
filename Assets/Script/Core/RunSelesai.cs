@@ -41,7 +41,7 @@ public static class RunSelesai
     public const int ExpMenang = 120;
     public const int ExpGedungBaru = 50;
 
-    public const int GedungSaatIni = 1;   // naik saat gedung lain dibuat
+    public static int GedungSaatIni { get { return RunProgress.Level; } }   // naik saat gedung lain dibuat
 
     static bool sudah;
     static HasilRun hasil;
@@ -58,7 +58,8 @@ public static class RunSelesai
         if (sudah) return hasil;
         sudah = true;
 
-        int kunci = KeyManager.Instance != null ? KeyManager.Instance.Terkumpul : 0;
+        int kunci = RunProgress.KunciSebelumnya
+          + (KeyManager.Instance != null ? KeyManager.Instance.Terkumpul : 0);
         var profil = ProfileService.Current;
 
         bool gedungBaru = GedungSaatIni > profil.gedungTerjauh;

@@ -12,8 +12,14 @@ EditorBuildSettings:
     path: Assets/Scenes/Labter.unity
     guid: 273add5e3c39736419c86dc4ba102ab7
   - enabled: 1
-    path: Assets/Scenes/gedung.unity
+    path: Assets/Scenes/GedungE.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/GedungF.unity
+    guid: 0e45e2d8e0e0b114888f933c4ab6a048
+  - enabled: 1
+    path: Assets/Scenes/GedungG.unity
+    guid: a9164b68e58141343a99bd4e071e5b9b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -69,7 +69,8 @@ public class TangkapManager : MonoBehaviour
     public void Ulangi()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        RunProgress.Mulai();
+        SceneManager.LoadScene(RunProgress.SceneAwal);
     }
 
     // OnClick tombol Menu Utama
