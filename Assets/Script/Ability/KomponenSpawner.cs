@@ -19,9 +19,13 @@ public class KomponenSpawner : MonoBehaviour
         new JenisKomponen { nama = "Kabel" },
         new JenisKomponen { nama = "Speaker Kecil" }
     };
-    [SerializeField] Transform indukTitik;          // induk semua titik kandidat
+    [SerializeField] bool pakaiSemuaTitikItem = true;
+    [SerializeField] Transform indukTitik;          // cadangan bila tidak ada titik Item
     [SerializeField] int jumlah = 8;
     [SerializeField] string idProdi = "mesin";
+    [SerializeField] bool cekNavMesh = true;
+    [SerializeField] float jarakCekNavMesh = 1.5f;
+    [SerializeField] float jarakBebasItem = 1.5f;
 
     void Start()
     {
@@ -29,21 +33,17 @@ public class KomponenSpawner : MonoBehaviour
         var prodi = GameSession.ProdiAktif;
         if (prodi == null || prodi.id != idProdi) return;
 
-        if (jenis == null || jenis.Length == 0 || indukTitik == null)
+        if (jenis == null || jenis.Length == 0)
         {
-            Debug.LogWarning("KomponenSpawner: Jenis atau Induk Titik belum diisi");
+            Debug.LogWarning("KomponenSpawner: Jenis belum diisi");
             return;
         }
 
-        var titik = new List<Transform>();
-        foreach (Transform t in indukTitik) titik.Add(t);
-
-        for (int i = titik.Count - 1; i > 0; i--)   // acak urutan titik (Fisher-Yates)
+        List<Transform> titik = TitikSpawn.Kumpulkan(pakaiSemuaTitikItem, indukTitik, cekNavMesh, jarakCekNavMesh, jarakBebasItem);
+        if (titik.Count == 0)
         {
-            int j = Random.Range(0, i + 1);
-            Transform sementara = titik[i];
-            titik[i] = titik[j];
-            titik[j] = sementara;
+            Debug.LogWarning("KomponenSpawner: tidak ada titik kandidat");
+            return;
         }
 
         int banyak = Mathf.Min(jumlah, titik.Count);
@@ -74,6 +74,6 @@ public class KomponenSpawner : MonoBehaviour
             muncul++;
         }
 
-        Debug.Log("Komponen disebar: " + muncul);
+        Debug.Log("Komponen disebar: " + muncul + " dari " + titik.Count + " titik");
     }
 }

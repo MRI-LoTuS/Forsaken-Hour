@@ -11111,8 +11111,6 @@ MonoBehaviour:
   m_Script: {fileID: 471798012}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UkuranRuang
-  lebar: 36.300003
-  panjang: 37.199997
 --- !u!1 &94656151 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -9202083611585418647, guid: 3f21a0936e69ee64db4dc217c9907f0c, type: 3}
@@ -14438,7 +14436,7 @@ Transform:
   m_GameObject: {fileID: 121337396}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -59.1, y: -23.1, z: -8.82}
+  m_LocalPosition: {x: -59.1, y: -17.6, z: -8.82}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -24686,10 +24684,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueprintSpawner
   prefabBlueprint: {fileID: 4647614561503782676, guid: 6b2ab0ce1ff14644cb0deeaf064a4222, type: 3}
+  pakaiSemuaTitikItem: 1
   indukTitik: {fileID: 189553772}
   idProdi: arsitek
   cekNavMesh: 1
   jarakCekNavMesh: 1.5
+  jarakBebasItem: 1.5
 --- !u!4 &217560133
 Transform:
   m_ObjectHideFlags: 0
@@ -43190,7 +43190,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &385846132
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43355,7 +43355,7 @@ Transform:
   m_GameObject: {fileID: 385846131}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -186.36, y: 26.54, z: 113.67}
+  m_LocalPosition: {x: -400.5, y: 24.54, z: 95.29}
   m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -47801,13 +47801,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EventNpcRahasia
   prefabNpc: {fileID: 919132149155446097, guid: d20931fee8640d74183b4dd876fae300, type: 3}
   indukTitik: {fileID: 858293514}
-  peluangMuncul: 1
+  peluangMuncul: 0
   peluangJebakan: 0
   kunciMinimal: 0
   waktuMinimal: 5
   sanityMaksimal: 100
   jarakMinDariPemain: 1
-  modeUji: 1
+  modeUji: 0
   jarakUji: 6
   skalaNpc: 3
   maksBedaTinggi: 8
@@ -91102,6 +91102,65 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5501241333014418489, guid: eb9c018ec989a0648990d994d86bd689, type: 3}
+--- !u!1 &807815094
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 807815096}
+  - component: {fileID: 807815095}
+  m_Layer: 0
+  m_Name: TrapdoorPengatur
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &807815095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 807815094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fce3a4d5913caa449a40fb82d15f531, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrapdoorPengatur
+  jumlahPasangan: 4
+  idProdi: arsitek
+  prefabTrapdoor: {fileID: 0}
+  ukuran: {x: 3, y: 0.15, z: 3}
+  warna: {r: 0.25, g: 0.16, b: 0.08, a: 1}
+  otomatis: 1
+  jarakCekNavMesh: 2
+  jarakBebasItem: 2
+  bedaLantaiMin: 8
+  jarakAntarLantaiMaks: 30
+  bedaSamaLantaiMaks: 3
+  jarakSebelahMin: 12
+  jarakSebelahMaks: 45
+  jarakMinAntarTrapdoor: 10
+  indukTitik: {fileID: 0}
+--- !u!4 &807815096
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 807815094}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -355.42044, y: 35.82722, z: 137.57744}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &807823192 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2355253652345293312, guid: 3f21a0936e69ee64db4dc217c9907f0c, type: 3}
@@ -99474,7 +99533,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &889285297
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -99639,7 +99698,7 @@ Transform:
   m_GameObject: {fileID: 889285296}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -136.26, y: 45.16, z: 284.7}
+  m_LocalPosition: {x: -350.4, y: 40.85, z: 237.37}
   m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -102390,7 +102449,7 @@ Transform:
   m_GameObject: {fileID: 915392889}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -186.36, y: 45.16, z: 113.67}
+  m_LocalPosition: {x: -400.5, y: 40.05, z: 95.29}
   m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -102786,7 +102845,7 @@ Transform:
   m_GameObject: {fileID: 919974824}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -229.53963, y: 2.9999995, z: 60.701664}
+  m_LocalPosition: {x: -421.26288, y: 3, z: 53.949036}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -106127,7 +106186,7 @@ Transform:
   m_GameObject: {fileID: 953232000}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -155.78, y: 52.46, z: 118.24}
+  m_LocalPosition: {x: -340.4, y: 38.3, z: 107.47}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -109845,7 +109904,7 @@ Transform:
   m_GameObject: {fileID: 991030425}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -80.5415, y: 3, z: 333.41995}
+  m_LocalPosition: {x: -272.33, y: 2.999991, z: 282.01}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -112708,7 +112767,7 @@ Transform:
   m_GameObject: {fileID: 1014594023}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17.11, y: -27.09, z: 150.19}
+  m_LocalPosition: {x: 24.037827, y: -30.869753, z: 148.11217}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -130794,7 +130853,7 @@ Transform:
   m_GameObject: {fileID: 1194198903}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 20.31, y: -6.86, z: 150.97}
+  m_LocalPosition: {x: 35.66281, y: -1.0580618, z: 139.97243}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -174306,12 +174365,10 @@ MonoBehaviour:
   - {fileID: 901187763168339748, guid: 4a3dda792976ea646afcdd49446aabc8, type: 3}
   - {fileID: 3314804656735475961, guid: 58fba5f35a62eca46aa4e458fd2bce1f, type: 3}
   - {fileID: 2724918879576761690, guid: 29176d3d952f8554997cdc1d2448e668, type: 3}
-  - {fileID: 4647614561503782676, guid: 6b2ab0ce1ff14644cb0deeaf064a4222, type: 3}
   - {fileID: 2308358813483571567, guid: d1727a1964960e94b9a10cd214799390, type: 3}
   - {fileID: 5640028091894157278, guid: 339662a38ce0cf24c91ef513f92411fb, type: 3}
   - {fileID: 389978607899320338, guid: 82c8f1d0161bdaf44b3e6689b7e2832d, type: 3}
   - {fileID: 1187334640409128527, guid: 2ecb20105ed89a649b7658a20c75e4c0, type: 3}
-  - {fileID: 9071351266300472209, guid: 27611d4e2ba51894885a91c25fede943, type: 3}
   jumlahItem: 6
   prefabSembunyi: {fileID: 5614445995583421270, guid: 707406b98af41bf4390037e5ee418718, type: 3}
   jumlahSembunyi: 4
@@ -210711,6 +210768,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3f21a0936e69ee64db4dc217c9907f0c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 951511209300719931, guid: 3f21a0936e69ee64db4dc217c9907f0c, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -226321,7 +226382,7 @@ Transform:
   m_GameObject: {fileID: 1910463700}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -336.17, y: 37.11, z: 102.05}
+  m_LocalPosition: {x: -340.76825, y: 5.329399, z: 68.77034}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -533951,3 +534012,4 @@ SceneRoots:
   - {fileID: 419604909}
   - {fileID: 417229385}
   - {fileID: 858293514}
+  - {fileID: 807815096}

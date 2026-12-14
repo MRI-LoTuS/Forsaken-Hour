@@ -21,6 +21,7 @@ public class StatusPemain : MonoBehaviour
     [Header("Sanity pulih")]
     public float pulihTerang = 1.5f;         // per detik
     public float ambangTerang = 0.3f;        // intensitas lampu minimal
+    public bool hanyaZona = true;   // sanity pulih hanya di dalam ZonaTerang yang menyala
 
     [Header("Contamination")]
     public float naikDekatStalker = 3f;      // per detik, maksimal di jarak 0
@@ -190,20 +191,25 @@ public class StatusPemain : MonoBehaviour
     {
         if (pemain == null) return true;
 
+        Vector3 p = pemain.position + Vector3.up;
+        foreach (var z in ZonaTerang.Semua)
+            if (z != null && z.Berisi(p)) return true;
+
+        if (hanyaZona) return false;
+
         timerCariLampu -= dt;
         if (timerCariLampu <= 0f)
         {
             timerCariLampu = 1f;
-            lampu = FindObjectsByType<Light>(FindObjectsSortMode.None);   // hanya objek aktif
+            lampu = FindObjectsByType<Light>(FindObjectsSortMode.None);
         }
 
-        Vector3 p = pemain.position + Vector3.up;
         foreach (var l in lampu)
         {
             if (l == null || !l.enabled || !l.gameObject.activeInHierarchy) continue;
             if (l.type == LightType.Directional) continue;
             if (l.intensity < ambangTerang) continue;
-            if (l.transform.IsChildOf(pemain)) continue;                           // senter, night vision
+            if (l.transform.IsChildOf(pemain)) continue;
             if (kamera != null && l.transform.IsChildOf(kamera.transform)) continue;
             if (Vector3.Distance(l.transform.position, p) <= l.range * 0.8f) return true;
         }

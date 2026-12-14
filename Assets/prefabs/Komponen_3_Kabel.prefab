@@ -87,6 +87,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce3fa260930738946ad3f036d6741c99, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8103904464321522736}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce3fa260930738946ad3f036d6741c99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -2468710084278400768}
   m_SourcePrefab: {fileID: 100100000, guid: ce3fa260930738946ad3f036d6741c99, type: 3}
 --- !u!1 &389978607899320338 stripped
 GameObject:
@@ -107,7 +110,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
   namaItem: Komponen
   adalahKunci: 0
-  khusus: 0
+  khusus: 1
 --- !u!65 &8103904464321522736
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -129,3 +132,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.1, y: 0.1, z: 0.1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-2468710084278400768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389978607899320338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e042a64f07b6fc14daf38322a2dfe1c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SinarItem
+  warna: {r: 0.3, g: 0.9, b: 1, a: 1}
+  jangkauan: 7
+  intensitas: 2
+  kecepatanDenyut: 2

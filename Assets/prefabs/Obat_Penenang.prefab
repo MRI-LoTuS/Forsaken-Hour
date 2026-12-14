@@ -76,6 +76,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 55ab22c60a30754458d58f0133fe19bb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5609423195205377018}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 55ab22c60a30754458d58f0133fe19bb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -7079803669278817517}
   m_SourcePrefab: {fileID: 100100000, guid: 55ab22c60a30754458d58f0133fe19bb, type: 3}
 --- !u!1 &3314804656735475961 stripped
 GameObject:
@@ -105,3 +108,18 @@ CapsuleCollider:
   m_Height: 0.15317345
   m_Direction: 1
   m_Center: {x: -0.0015872956, y: 0.06876927, z: -0.0021177293}
+--- !u!114 &-7079803669278817517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3314804656735475961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bd0265153731044bad1411f352bdd3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pickup
+  namaItem: Obat Penenang
+  adalahKunci: 0
+  khusus: 0

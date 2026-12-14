@@ -75,8 +75,8 @@ public class AwanAsap : MonoBehaviour
             if (didalam) p += dt;
             else p = Mathf.Max(0f, p - dt * 0.5f);
             paparan[s] = p;
-            Debug.Log("[Asap] jarak=" + d.magnitude.ToString("F1") + "/" + radius + "  dY=" + selisihY.ToString("F1")
-          + "  paparan=" + p.ToString("F2") + "/" + waktuTidur + "  didalam=" + didalam);
+          //  Debug.Log("[Asap] jarak=" + d.magnitude.ToString("F1") + "/" + radius + "  dY=" + selisihY.ToString("F1")
+          //+ "  paparan=" + p.ToString("F2") + "/" + waktuTidur + "  didalam=" + didalam);
 
             if (p >= waktuTidur)
             {
