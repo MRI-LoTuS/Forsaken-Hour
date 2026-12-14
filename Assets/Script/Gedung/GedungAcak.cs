@@ -90,13 +90,33 @@ public class GedungAcak : MonoBehaviour
     {
         if (prefab == null || prefab.Length == 0 || titik.Count == 0) return;
 
+        var sah = new List<GameObject>();
+        foreach (var p in prefab)
+        {
+            if (p == null) continue;
+            if (Terlarang(p))
+            {
+                Debug.LogWarning("[Gedung] prefab '" + p.name + "' dilewati (item khusus atau kunci). Hapus dari daftar Prefab Item.");
+                continue;
+            }
+            sah.Add(p);
+        }
+        if (sah.Count == 0) return;
+
         Kocok(titik);
         int n = Mathf.Min(jumlah, titik.Count);
         for (int i = 0; i < n; i++)
-        {
-            var p = prefab[acak.Next(prefab.Length)];
-            if (p != null) Instantiate(p, titik[i].position, titik[i].rotation);
-        }
+            Instantiate(sah[acak.Next(sah.Count)], titik[i].position, titik[i].rotation);
+    }
+
+    static bool Terlarang(GameObject p)
+    {
+        var pk = p.GetComponent<Pickup>();
+        if (pk == null) return false;
+        return pk.khusus != JenisKhusus.Tidak
+            || pk.adalahKunci
+            || pk.namaItem == "Blueprint"
+            || pk.namaItem == "Komponen";
     }
 
     void Kocok(List<Transform> daftar)
@@ -109,4 +129,5 @@ public class GedungAcak : MonoBehaviour
             daftar[j] = sementara;
         }
     }
+
 }

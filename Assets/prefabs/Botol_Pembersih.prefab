@@ -118,6 +118,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bd0265153731044bad1411f352bdd3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
-  namaItem: Botol_Pembersih
+  namaItem: Pembersih
   adalahKunci: 0
   khusus: 0

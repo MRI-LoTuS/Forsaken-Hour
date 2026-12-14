@@ -28,7 +28,8 @@ public class CctvPengatur : MonoBehaviour
             return;
         }
 
-        var kandidat = new List<CctvTitik>(indukTitik.GetComponentsInChildren<CctvTitik>());
+        var kandidat = new List<CctvTitik>(indukTitik.GetComponentsInChildren<CctvTitik>(true));
+        Debug.Log("CctvPengatur: induk=" + indukTitik.name + ", kandidat=" + kandidat.Count);
         Semua.AddRange(kandidat);
 
         for (int i = kandidat.Count - 1; i > 0; i--)   // acak urutan (Fisher-Yates)
