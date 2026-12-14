@@ -63,7 +63,7 @@ public class StalkerAI : MonoBehaviour
     float kebalSampai;
     bool tidur;
     Color warnaAsli;
-
+    float jedaTujuan;
     public bool Tertidur { get { return tidur; } }
     public float SisaTidur { get { return tidur ? Mathf.Max(0f, akhirTidur - Time.time) : 0f; } }
     public State Keadaan { get { return state; } }
@@ -198,8 +198,10 @@ public class StalkerAI : MonoBehaviour
                 agent.speed = kecepatanPatroli * agresi;
                 jedaSisa = jedaDiTitik;
                 indeks = IndeksTerdekat();
-                if (titikPatroli != null && titikPatroli.Length > 0)
+                if (titikPatroli != null && titikPatroli.Length > 0 && titikPatroli[indeks] != null)
                     agent.SetDestination(titikPatroli[indeks].position);
+                else
+                    agent.SetDestination(TitikAcakNavMesh());
                 break;
 
             case State.Investigate:
@@ -214,7 +216,11 @@ public class StalkerAI : MonoBehaviour
 
             case State.LostTrack:
                 agent.speed = kecepatanLostTrack * agresi;
-                agent.SetDestination(posisiTerakhir);
+                {
+                    Vector3 t = posisiTerakhir;
+                    if (NavMesh.SamplePosition(t, out NavMeshHit h2, 8f, NavMesh.AllAreas)) t = h2.position;
+                    agent.SetDestination(t);
+                }
                 break;
 
             case State.Catch:
@@ -233,19 +239,44 @@ public class StalkerAI : MonoBehaviour
 
     void UpdatePatrol()
     {
-        if (titikPatroli == null || titikPatroli.Length == 0) return;
         if (agent.pathPending) return;
+
+        bool adaTitik = titikPatroli != null && titikPatroli.Length > 0 && titikPatroli[indeks] != null;
 
         if (agent.remainingDistance <= jarakSampai)
         {
             jedaSisa -= Time.deltaTime;
             if (jedaSisa <= 0f)
             {
-                indeks = (indeks + 1) % titikPatroli.Length;
-                agent.SetDestination(titikPatroli[indeks].position);
+                if (adaTitik)
+                {
+                    indeks = (indeks + 1) % titikPatroli.Length;
+                    agent.SetDestination(titikPatroli[indeks].position);
+                }
+                else
+                {
+                    agent.SetDestination(TitikAcakNavMesh());
+                }
                 jedaSisa = jedaDiTitik;
             }
         }
+    }
+
+    Vector3[] simpulNavMesh;
+
+    Vector3 TitikAcakNavMesh()
+    {
+        if (simpulNavMesh == null)
+            simpulNavMesh = NavMesh.CalculateTriangulation().vertices;
+        if (simpulNavMesh.Length == 0) return transform.position;
+
+        for (int i = 0; i < 10; i++)
+        {
+            var v = simpulNavMesh[Random.Range(0, simpulNavMesh.Length)];
+            if (NavMesh.SamplePosition(v, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+                return hit.position;
+        }
+        return transform.position;
     }
 
     int IndeksTerdekat()
@@ -300,7 +331,15 @@ public class StalkerAI : MonoBehaviour
             return;
         }
 
-        agent.SetDestination(lihat ? pemain.position : posisiTerakhir);
+        jedaTujuan -= Time.deltaTime;
+        if (jedaTujuan <= 0f)
+        {
+            jedaTujuan = 0.25f;
+            Vector3 tujuan = lihat ? pemain.position : posisiTerakhir;
+            if (NavMesh.SamplePosition(tujuan, out NavMeshHit hitTujuan, 8f, NavMesh.AllAreas))
+                tujuan = hitTujuan.position;
+            agent.SetDestination(tujuan);
+        }
 
         if (SudahDekat()) Ganti(State.Catch);
     }
@@ -375,7 +414,7 @@ public class StalkerAI : MonoBehaviour
         if (Mathf.Abs(posisi.y - transform.position.y) > toleransiTinggi) return;
         if (Vector3.Distance(transform.position, posisi) > radius * pengaliPendengaran) return;
 
-        if (!NavMesh.SamplePosition(posisi, out NavMeshHit hit, 5f, NavMesh.AllAreas)) return;
+        if (!NavMesh.SamplePosition(posisi, out NavMeshHit hit, 8f, NavMesh.AllAreas)) return;
 
         titikTujuan = hit.position;
         Ganti(State.Investigate);

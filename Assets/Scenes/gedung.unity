@@ -56018,7 +56018,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62a1f68692195034f8475b8f98f843b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeyManager
-  totalKunci: 4
+  totalKunci: 1
   prefabKunci: {fileID: 2199127307120928964, guid: f107ad407f18b9a48bfdc6615a69b433, type: 3}
   indukTitik: {fileID: 1389756366}
   teksKunci: {fileID: 144647047}
