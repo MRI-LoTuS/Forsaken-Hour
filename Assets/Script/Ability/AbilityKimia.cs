@@ -12,12 +12,12 @@ public class AbilityKimia : AbilityBase
     [SerializeField] float tinggiAsap = 1f;
 
     [Header("Asap")]
-    [SerializeField] float radiusAsap = 4f;
+    [SerializeField] float radiusAsapM = 6f;
     [SerializeField] float durasiAsap = 10f;
-    [SerializeField] float waktuPaparan = 1.5f;      // lama di dalam asap sebelum tertidur
+    [SerializeField] float waktuPaparanDtk = 0.3f;   // lama di dalam asap sebelum tertidur 
     [SerializeField] float durasiTidur = 8f;
 
-    [Header("Baterai (FR-27, FR-28)")]
+    [Header("Baterai")]
     [SerializeField] float pengurangPerDetik = 6f;   // 10 dtk x 6 = 60% baterai
     [SerializeField] float minimumMulai = 0.2f;      // butuh minimal 20% untuk memakai alat
 
@@ -27,6 +27,7 @@ public class AbilityKimia : AbilityBase
 
     SumberBaterai baterai;
     AwanAsap awanAktif;
+    float cekTidur, sisaTidurMaks;
 
     protected override void SaatInisialisasi()
     {
@@ -62,8 +63,8 @@ public class AbilityKimia : AbilityBase
         if (kam == null) return false;
 
         Vector3 pusat = TitikAsap(kam);
-        awanAktif = AwanAsap.Buat(pusat, radiusAsap, durasiAsap, waktuPaparan, durasiTidur,
-                                  pengurangPerDetik, baterai, pemilik.Pesan, suaraTidur);
+        awanAktif = AwanAsap.Buat(pusat, radiusAsapM, durasiAsap, waktuPaparanDtk, durasiTidur,
+                          pengurangPerDetik, baterai, pemilik.Pesan, suaraTidur);
         if (suaraRilis != null) AudioSource.PlayClipAtPoint(suaraRilis, pusat);
 
         pemilik.Pesan("Asap dilepas");
@@ -98,6 +99,7 @@ public class AbilityKimia : AbilityBase
             baterai.IsiUlang(pemilik.InventoryPemain, out pesan);
             pemilik.Pesan(pesan);
         }
+        PerbaruiUi();
     }
 
     public override string TeksStatus()
@@ -105,5 +107,33 @@ public class AbilityKimia : AbilityBase
         string persen = baterai != null ? baterai.Persen + "%" : "-";
         if (awanAktif != null) return "ASAP AKTIF " + persen;
         return base.TeksStatus() + "  " + persen;
+    }
+
+    void PerbaruiUi()
+    {
+        // Cari sisa waktu tidur terbesar di antara stalker. Cek tiap 0,2 dtk, lalu hitung mundur sendiri.
+        cekTidur -= Time.unscaledDeltaTime;
+        sisaTidurMaks = Mathf.Max(0f, sisaTidurMaks - Time.deltaTime);
+        if (cekTidur <= 0f)
+        {
+            cekTidur = 0.2f;
+            sisaTidurMaks = 0f;
+            foreach (var s in FindObjectsByType<StalkerAI>(FindObjectsSortMode.None))
+                sisaTidurMaks = Mathf.Max(sisaTidurMaks, s.SisaTidur);
+        }
+
+        var inv = pemilik.InventoryPemain;
+        bool asap = awanAktif != null && awanAktif.Aktif;
+
+        SmokeUI.Perbarui(new DataSmoke
+        {
+            asapAktif = asap,
+            sisaAsap = asap ? awanAktif.Sisa : 0f,
+            sisaTidur = sisaTidurMaks,
+            durasiTidur = durasiTidur,
+            persenBaterai = baterai != null ? baterai.Persen : 0,
+            cadangan = inv != null && baterai != null ? inv.Jumlah(baterai.NamaItem) : 0,
+            sisaCooldown = SisaCooldown
+        });
     }
 }

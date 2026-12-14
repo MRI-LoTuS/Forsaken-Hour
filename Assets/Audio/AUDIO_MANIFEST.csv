@@ -1,0 +1,147 @@
+path,kategori,prioritas,durasi,kanal,loop,ruang,deskripsi,dipakai
+Music/music_ambient_base,Musik,Must,90.0,stereo,ya,2D,"Eksplorasi aman. Drone D1, pad minor, tekstur derau, lonceng samar. Loop 90 dtk.","Layer dasar, selalu hidup saat main"
+Music/music_tension_layer,Musik,Must,45.0,stereo,ya,2D,"Layer ketegangan: klaster dissonan, denyut rendah, tik tinggi. Loop 45 dtk.",Tumpuk di atas ambient saat Stalker patroli dekat atau Sanity turun
+Music/music_chase_layer,Musik,Must,30.0,stereo,ya,2D,"Layer kejaran: bass terdistorsi, kick 120 BPM, riser, dentang sumbang. Loop 30 dtk.",Tumpuk saat Stalker mengejar (Hunt)
+Music/music_crisis_layer,Musik,Should,30.0,stereo,ya,2D,"Layer krisis: nada tinggi sumbang, drone terdistorsi, detak jantung 90 BPM, bisikan. Loop 30 dtk.",Tumpuk saat Sanity sangat rendah atau hampir tertangkap
+Music/music_menu_theme,Musik,Should,60.0,stereo,ya,2D,"Tema menu: pad D minor lembut, music-box jarang dengan gema sumbang. Loop 60 dtk.",Main Menu dan New Run
+Music/music_safe_room,Musik,Could,60.0,stereo,ya,2D,"Kantin dan area aman: pad A sus lebih hangat, dengung lampu, lonceng pelan. Loop 60 dtk.",Kantin dan area aman
+Music/music_final_area,Musik,Should,90.0,stereo,ya,2D,"Gedung akhir: drone gelap, ayunan brass rendah, detak jam 60 BPM (Forsaken Clock). Loop 90 dtk.",Area akhir dengan Forsaken Clock
+Music/music_gameover_sting,Musik,Must,4.0,stereo,tidak,2D,"Sting tertangkap Stalker: boom rendah, klaster sumbang, ekor reverb. 4 dtk, tanpa loop.",Layar Game Over
+Music/music_victory_sting,Musik,Should,5.0,stereo,tidak,2D,"Sting selesai run: drone naik ke D mayor terbuka, arpeggio lonceng. 5 dtk, tanpa loop.",Layar Run Selesai
+SFX/Stalker/stalker_step_patrol_01,SFX Stalker,Must,0.5,mono,tidak,3D,"Langkah Stalker saat patroli: berat, basah, diseret.",Patrol
+SFX/Stalker/stalker_step_hunt_01,SFX Stalker,Must,0.32,mono,tidak,3D,"Langkah Stalker saat kejar: cepat, berat, basah.",Hunt
+SFX/Stalker/stalker_step_patrol_02,SFX Stalker,Must,0.5,mono,tidak,3D,"Langkah Stalker saat patroli: berat, basah, diseret.",Patrol
+SFX/Stalker/stalker_step_hunt_02,SFX Stalker,Must,0.32,mono,tidak,3D,"Langkah Stalker saat kejar: cepat, berat, basah.",Hunt
+SFX/Stalker/stalker_step_patrol_03,SFX Stalker,Must,0.5,mono,tidak,3D,"Langkah Stalker saat patroli: berat, basah, diseret.",Patrol
+SFX/Stalker/stalker_step_hunt_03,SFX Stalker,Must,0.32,mono,tidak,3D,"Langkah Stalker saat kejar: cepat, berat, basah.",Hunt
+SFX/Stalker/stalker_breath_heavy_01,SFX Stalker,Must,3.0,mono,tidak,3D,Napas berat Stalker dengan geraman rendah.,Patrol
+SFX/Stalker/stalker_growl_distant_01,SFX Stalker,Must,5.99,mono,tidak,3D,"Geraman jauh dan teredam, bergema di lorong.",Patrol
+SFX/Stalker/stalker_investigate_sniff_01,SFX Stalker,Must,1.36,mono,tidak,3D,"Stalker mengendus, beberapa tarikan cepat dan geraman basah.",Investigate
+SFX/Stalker/stalker_investigate_drag_01,SFX Stalker,Must,1.6,mono,tidak,3D,Benda berat diseret lalu terbentur.,Investigate
+SFX/Stalker/stalker_hunt_roar_01,SFX Stalker,Must,4.33,mono,tidak,3D,"Raungan Stalker saat mulai mengejar: dua suara sumbang, distorsi, sub rendah.",Hunt
+SFX/Stalker/stalker_lost_confused_01,SFX Stalker,Should,5.45,mono,tidak,3D,"Suara bingung: erangan menurun, makin teredam.",Lost Track
+SFX/Stalker/stalker_breath_heavy_02,SFX Stalker,Must,3.0,mono,tidak,3D,Napas berat Stalker dengan geraman rendah.,Patrol
+SFX/Stalker/stalker_growl_distant_02,SFX Stalker,Must,5.99,mono,tidak,3D,"Geraman jauh dan teredam, bergema di lorong.",Patrol
+SFX/Stalker/stalker_investigate_sniff_02,SFX Stalker,Must,1.5,mono,tidak,3D,"Stalker mengendus, beberapa tarikan cepat dan geraman basah.",Investigate
+SFX/Stalker/stalker_investigate_drag_02,SFX Stalker,Must,1.6,mono,tidak,3D,Benda berat diseret lalu terbentur.,Investigate
+SFX/Stalker/stalker_hunt_roar_02,SFX Stalker,Must,3.83,mono,tidak,3D,"Raungan Stalker saat mulai mengejar: dua suara sumbang, distorsi, sub rendah.",Hunt
+SFX/Stalker/stalker_lost_confused_02,SFX Stalker,Should,5.45,mono,tidak,3D,"Suara bingung: erangan menurun, makin teredam.",Lost Track
+SFX/Stalker/stalker_hunt_approach_loop,SFX Stalker,Must,3.0,mono,ya,3D,"Suara Stalker mendekat: langkah cepat, gemuruh, geraman. Loop 3 dtk. Atur volume dari jarak.",Hunt
+SFX/Stalker/stalker_lost_away,SFX Stalker,Should,6.41,mono,tidak,3D,"Langkah Stalker menjauh, makin pelan dan teredam.",Lost Track
+SFX/Stalker/stalker_catch_jumpscare,SFX Stalker,Must,3.97,mono,tidak,2D,"Jumpscare tertangkap: jeritan naik, benturan rendah, distorsi. Pakai hemat.",Saat Stalker menangkap pemain
+SFX/Stalker/stalker_catch_grab,SFX Stalker,Must,1.3,mono,tidak,2D,"Tubuh tertangkap: benturan, kain, remuk, geraman.","Bersama jumpscare, sebelum Game Over"
+SFX/Stalker/stalker_searcher_idle,SFX Stalker,Should,2.4,mono,tidak,3D,Suara Searcher (idle): karakter suara berbeda per level Stalker.,Variasi Searcher
+SFX/Stalker/stalker_searcher_alert,SFX Stalker,Should,1.7,mono,tidak,3D,Suara Searcher (alert): karakter suara berbeda per level Stalker.,Variasi Searcher
+SFX/Stalker/stalker_seeker_idle,SFX Stalker,Should,2.4,mono,tidak,3D,Suara Seeker (idle): karakter suara berbeda per level Stalker.,Variasi Seeker
+SFX/Stalker/stalker_seeker_alert,SFX Stalker,Should,1.7,mono,tidak,3D,Suara Seeker (alert): karakter suara berbeda per level Stalker.,Variasi Seeker
+SFX/Stalker/stalker_harold_idle,SFX Stalker,Should,2.4,mono,tidak,3D,Suara Harold (idle): karakter suara berbeda per level Stalker.,Variasi Harold
+SFX/Stalker/stalker_harold_alert,SFX Stalker,Should,1.7,mono,tidak,3D,Suara Harold (alert): karakter suara berbeda per level Stalker.,Variasi Harold
+SFX/Player/footstep_tile_walk_01,SFX Pemain,Must,0.35,mono,tidak,3D,Langkah walk di lantai tile. Kebisingan: jongkok < jalan < lari.,Gerak pemain (tile)
+SFX/Player/footstep_tile_walk_02,SFX Pemain,Must,0.35,mono,tidak,3D,Langkah walk di lantai tile. Kebisingan: jongkok < jalan < lari.,Gerak pemain (tile)
+SFX/Player/footstep_tile_walk_03,SFX Pemain,Must,0.35,mono,tidak,3D,Langkah walk di lantai tile. Kebisingan: jongkok < jalan < lari.,Gerak pemain (tile)
+SFX/Player/footstep_tile_walk_04,SFX Pemain,Must,0.35,mono,tidak,3D,Langkah walk di lantai tile. Kebisingan: jongkok < jalan < lari.,Gerak pemain (tile)
+SFX/Player/footstep_tile_run_01,SFX Pemain,Must,0.3,mono,tidak,3D,Langkah run di lantai tile. Kebisingan: jongkok < jalan < lari.,Gerak pemain (tile)
+SFX/Player/footstep_tile_run_02,SFX Pemain,Must,0.3,mono,tidak,3D,Langkah run di lantai tile. Kebisingan: jongkok < jalan < lari.,Gerak pemain (tile)
+SFX/Player/footstep_tile_run_03,SFX Pemain,Must,0.3,mono,tidak,3D,Langkah run di lantai tile. Kebisingan: jongkok < jalan < lari.,Gerak pemain (tile)
+SFX/Player/footstep_tile_run_04,SFX Pemain,Must,0.3,mono,tidak,3D,Langkah run di lantai tile. Kebisingan: jongkok < jalan < lari.,Gerak pemain (tile)
+SFX/Player/footstep_tile_crouch_01,SFX Pemain,Must,0.4,mono,tidak,3D,Langkah crouch di lantai tile. Kebisingan: jongkok < jalan < lari.,Gerak pemain (tile)
+SFX/Player/footstep_tile_crouch_02,SFX Pemain,Must,0.4,mono,tidak,3D,Langkah crouch di lantai tile. Kebisingan: jongkok < jalan < lari.,Gerak pemain (tile)
+SFX/Player/footstep_tile_crouch_03,SFX Pemain,Must,0.4,mono,tidak,3D,Langkah crouch di lantai tile. Kebisingan: jongkok < jalan < lari.,Gerak pemain (tile)
+SFX/Player/footstep_concrete_walk_01,SFX Pemain,Must,0.35,mono,tidak,3D,Langkah walk di lantai concrete. Kebisingan: jongkok < jalan < lari.,Gerak pemain (concrete)
+SFX/Player/footstep_concrete_walk_02,SFX Pemain,Must,0.35,mono,tidak,3D,Langkah walk di lantai concrete. Kebisingan: jongkok < jalan < lari.,Gerak pemain (concrete)
+SFX/Player/footstep_concrete_walk_03,SFX Pemain,Must,0.35,mono,tidak,3D,Langkah walk di lantai concrete. Kebisingan: jongkok < jalan < lari.,Gerak pemain (concrete)
+SFX/Player/footstep_concrete_walk_04,SFX Pemain,Must,0.35,mono,tidak,3D,Langkah walk di lantai concrete. Kebisingan: jongkok < jalan < lari.,Gerak pemain (concrete)
+SFX/Player/footstep_concrete_run_01,SFX Pemain,Must,0.3,mono,tidak,3D,Langkah run di lantai concrete. Kebisingan: jongkok < jalan < lari.,Gerak pemain (concrete)
+SFX/Player/footstep_concrete_run_02,SFX Pemain,Must,0.3,mono,tidak,3D,Langkah run di lantai concrete. Kebisingan: jongkok < jalan < lari.,Gerak pemain (concrete)
+SFX/Player/footstep_concrete_run_03,SFX Pemain,Must,0.3,mono,tidak,3D,Langkah run di lantai concrete. Kebisingan: jongkok < jalan < lari.,Gerak pemain (concrete)
+SFX/Player/footstep_concrete_run_04,SFX Pemain,Must,0.3,mono,tidak,3D,Langkah run di lantai concrete. Kebisingan: jongkok < jalan < lari.,Gerak pemain (concrete)
+SFX/Player/footstep_concrete_crouch_01,SFX Pemain,Must,0.4,mono,tidak,3D,Langkah crouch di lantai concrete. Kebisingan: jongkok < jalan < lari.,Gerak pemain (concrete)
+SFX/Player/footstep_concrete_crouch_02,SFX Pemain,Must,0.4,mono,tidak,3D,Langkah crouch di lantai concrete. Kebisingan: jongkok < jalan < lari.,Gerak pemain (concrete)
+SFX/Player/footstep_concrete_crouch_03,SFX Pemain,Must,0.4,mono,tidak,3D,Langkah crouch di lantai concrete. Kebisingan: jongkok < jalan < lari.,Gerak pemain (concrete)
+SFX/Player/footstep_wood_walk_01,SFX Pemain,Must,0.35,mono,tidak,3D,Langkah walk di lantai wood. Kebisingan: jongkok < jalan < lari.,Gerak pemain (wood)
+SFX/Player/footstep_wood_walk_02,SFX Pemain,Must,0.35,mono,tidak,3D,Langkah walk di lantai wood. Kebisingan: jongkok < jalan < lari.,Gerak pemain (wood)
+SFX/Player/footstep_wood_walk_03,SFX Pemain,Must,0.35,mono,tidak,3D,Langkah walk di lantai wood. Kebisingan: jongkok < jalan < lari.,Gerak pemain (wood)
+SFX/Player/footstep_wood_walk_04,SFX Pemain,Must,0.35,mono,tidak,3D,Langkah walk di lantai wood. Kebisingan: jongkok < jalan < lari.,Gerak pemain (wood)
+SFX/Player/footstep_wood_run_01,SFX Pemain,Must,0.3,mono,tidak,3D,Langkah run di lantai wood. Kebisingan: jongkok < jalan < lari.,Gerak pemain (wood)
+SFX/Player/footstep_wood_run_02,SFX Pemain,Must,0.3,mono,tidak,3D,Langkah run di lantai wood. Kebisingan: jongkok < jalan < lari.,Gerak pemain (wood)
+SFX/Player/footstep_wood_run_03,SFX Pemain,Must,0.3,mono,tidak,3D,Langkah run di lantai wood. Kebisingan: jongkok < jalan < lari.,Gerak pemain (wood)
+SFX/Player/footstep_wood_run_04,SFX Pemain,Must,0.3,mono,tidak,3D,Langkah run di lantai wood. Kebisingan: jongkok < jalan < lari.,Gerak pemain (wood)
+SFX/Player/footstep_wood_crouch_01,SFX Pemain,Must,0.3,mono,tidak,3D,Langkah crouch di lantai wood. Kebisingan: jongkok < jalan < lari.,Gerak pemain (wood)
+SFX/Player/footstep_wood_crouch_02,SFX Pemain,Must,0.31,mono,tidak,3D,Langkah crouch di lantai wood. Kebisingan: jongkok < jalan < lari.,Gerak pemain (wood)
+SFX/Player/footstep_wood_crouch_03,SFX Pemain,Must,0.4,mono,tidak,3D,Langkah crouch di lantai wood. Kebisingan: jongkok < jalan < lari.,Gerak pemain (wood)
+SFX/Player/player_breath_tired,SFX Pemain,Must,3.97,mono,tidak,2D,"Napas lelah setelah lari, makin tenang.",Setelah sprint
+SFX/Player/player_breath_hold,SFX Pemain,Must,4.5,mono,tidak,2D,"Napas tertahan saat bersembunyi: tarikan pendek, hening, detak jantung samar.",Saat sembunyi
+SFX/Player/player_breath_release,SFX Pemain,Must,0.93,mono,tidak,2D,Hembusan lega setelah keluar dari tempat sembunyi.,Keluar persembunyian
+SFX/Player/door_open,SFX Pemain,Must,1.41,mono,tidak,3D,"Pintu dibuka: klik kunci, derit engsel, benturan ringan.",Interaksi pintu
+SFX/Player/door_open_creaky,SFX Pemain,Should,2.4,mono,tidak,3D,Pintu tua berderit panjang (untuk pintu tertentu).,Pintu tua
+SFX/Player/door_close,SFX Pemain,Must,0.84,mono,tidak,3D,"Pintu ditutup: ayunan, benturan kayu, klik kunci.",Interaksi pintu
+SFX/Player/door_locked,SFX Pemain,Must,1.0,mono,tidak,3D,"Pintu terkunci: gagang bergetar tiga kali, bunyi logam tumpul.",Pintu terkunci
+SFX/Player/hide_locker_enter,SFX Pemain,Must,1.3,mono,tidak,3D,"Masuk loker: derit pendek, kain, dentang logam saat pintu menutup.",Masuk loker
+SFX/Player/hide_locker_exit,SFX Pemain,Must,1.2,mono,tidak,3D,"Keluar loker: klik, derit, kain bergesek.",Keluar loker
+SFX/Player/hide_under_enter,SFX Pemain,Must,1.4,mono,tidak,3D,"Merangkak ke kolong: kain, lutut, benturan pelan.",Masuk kolong
+SFX/Player/hide_under_exit,SFX Pemain,Must,1.2,mono,tidak,3D,"Keluar dari kolong: kain bergesek, tumpuan kaki.",Keluar kolong
+SFX/Items/item_pickup,SFX Item,Must,0.34,mono,tidak,2D,Mengambil item: kain bergesek dan klik kecil yang lembut.,Pickup
+SFX/Items/item_inventory_full,SFX Item,Must,0.6,mono,tidak,2D,Inventory penuh: dua ketukan tumpul dengan dengung sumbang.,Gagal mengambil item
+SFX/Items/item_battery_use,SFX Item,Must,0.86,mono,tidak,2D,"Memakai baterai: plastik terkunci, klik, nada kecil terisi.",Pakai baterai
+SFX/Items/item_throw,SFX Item,Must,0.55,mono,tidak,3D,Melempar benda: desir udara naik lalu turun.,Lempar
+SFX/Items/item_bounce_01,SFX Item,Must,0.98,mono,tidak,3D,Benda jatuh dan memantul beberapa kali. Dipakai juga sebagai distraksi.,Benda jatuh atau dilempar (kebisingan)
+SFX/Items/item_bounce_02,SFX Item,Must,0.98,mono,tidak,3D,Benda jatuh dan memantul beberapa kali. Dipakai juga sebagai distraksi.,Benda jatuh atau dilempar (kebisingan)
+SFX/Items/flashlight_on,SFX Item,Must,0.3,mono,tidak,2D,Senter dinyalakan: klik tajam dan dengung kecil.,Senter
+SFX/Items/flashlight_off,SFX Item,Must,0.15,mono,tidak,2D,Senter dimatikan: klik lebih redup.,Senter
+SFX/Items/flashlight_flicker,SFX Item,Must,0.85,mono,tidak,2D,Senter berkedip karena baterai hampir habis: dengung putus-putus.,Baterai senter lemah
+SFX/Items/flashlight_dead,SFX Item,Must,1.0,mono,tidak,2D,Senter mati: dengung turun dan klik terakhir.,Baterai senter habis
+SFX/Items/shop_success,SFX Item,Should,0.98,mono,tidak,2D,Transaksi berhasil: dua dentingan koin halus dan nada hangat.,Shop
+SFX/Items/shop_fail,SFX Item,Should,0.7,mono,tidak,2D,Transaksi gagal: dua ketukan tumpul dan nada sumbang.,Shop
+SFX/Ability/ability_elektro_light_on,SFX Ability,Must,1.6,mono,tidak,3D,"Lampu menyala: klik saklar, kedip tabung, dengung stabil.",Teknik Elektro
+SFX/Ability/ability_elektro_spark,SFX Ability,Must,0.9,mono,tidak,3D,Percikan listrik: letupan kecil tajam dan busur.,Teknik Elektro
+SFX/Ability/ability_elektro_flash,SFX Ability,Must,1.34,mono,tidak,3D,"Flash ke musuh: letupan terang, dering tinggi, desis memudar.",Teknik Elektro
+SFX/Ability/ability_arsitek_blueprint_open,SFX Ability,Should,1.41,mono,tidak,2D,Blueprint terbuka: kertas besar dibentangkan.,Arsitek
+SFX/Ability/ability_arsitek_paper,SFX Ability,Should,0.55,mono,tidak,2D,"Kertas bergesek, dipakai saat membalik atau menutup denah.",Arsitek
+SFX/Ability/ability_informatika_cctv_switch,SFX Ability,Should,0.43,mono,tidak,2D,"Layar CCTV berpindah: statis, klik, nada kecil.",Informatika
+SFX/Ability/ability_informatika_laptop_click_01,SFX Ability,Should,0.14,mono,tidak,2D,Ketukan tombol laptop.,Informatika
+SFX/Ability/ability_informatika_laptop_click_02,SFX Ability,Should,0.14,mono,tidak,2D,Ketukan tombol laptop.,Informatika
+SFX/Ability/ability_informatika_laptop_click_03,SFX Ability,Should,0.14,mono,tidak,2D,Ketukan tombol laptop.,Informatika
+SFX/Ability/ability_dkv_nightvision_on,SFX Ability,Must,1.0,mono,tidak,2D,"Kamera night vision menyala: klik, dengung naik cepat.",DKV
+SFX/Ability/ability_dkv_nightvision_off,SFX Ability,Must,0.6,mono,tidak,2D,Kamera night vision mati: dengung turun lalu klik.,DKV
+SFX/Ability/ability_kimia_smoke_release,SFX Ability,Must,4.0,mono,tidak,3D,"Smoke keluar: tekanan gas, desis panjang, gelembung rendah.",Teknik Kimia
+SFX/Ability/ability_kimia_stalker_sleep,SFX Ability,Must,5.25,mono,tidak,3D,"Stalker tertidur: geraman menurun, dengkur lembut, detak melambat.",Teknik Kimia
+SFX/Ability/ability_mesin_assemble,SFX Ability,Should,2.0,mono,tidak,2D,"Merakit alat: ratchet, dentingan logam, kunci terakhir.",Teknik Mesin
+SFX/Ability/ability_mesin_decoy_emit,SFX Ability,Should,2.0,mono,ya,3D,"Alat pengalih memancarkan bunyi: tiga bip radio. Loop 2 dtk, 3D. Cukup keras untuk menarik Stalker.",Teknik Mesin
+SFX/Ability/ability_ready,SFX Ability,Should,0.88,mono,tidak,2D,"Cooldown selesai: dua nada lembut, sangat pelan.",Semua prodi
+SFX/Ambience/ambience_building,Ambience,Must,40.0,stereo,ya,2D,"Ambience gedung: dengung lampu, angin di lorong, tetesan air, derit dan dentum bangunan. Loop 40 dtk.",Lorong dan ruangan umum
+SFX/Ambience/ambience_lab,Ambience,Should,40.0,stereo,ya,2D,"Ambience lab: mesin berdengung bersiklus, kipas, kaca bergetar, klik relay. Loop 40 dtk.",Lab Teknik Kimia dan Elektro
+SFX/Ambience/ambience_outside,Ambience,Should,40.0,stereo,ya,2D,"Ambience luar gedung: angin malam, jangkrik, air danau, daun. Loop 40 dtk.",Area luar gedung
+SFX/Sanity/sanity_whisper_01,SFX Sanity,Must,3.2,stereo,tidak,2D,"Bisikan tanpa kata jelas, bernuansa suku kata. Posisi kiri.",Sanity rendah
+SFX/Sanity/sanity_whisper_02,SFX Sanity,Must,2.6,stereo,tidak,2D,"Bisikan tanpa kata jelas, bernuansa suku kata. Posisi kanan.",Sanity rendah
+SFX/Sanity/sanity_whisper_03,SFX Sanity,Must,3.6,stereo,tidak,2D,"Bisikan tanpa kata jelas, bernuansa suku kata. Posisi tengah/belakang.",Sanity rendah
+SFX/Sanity/sanity_heartbeat_slow,SFX Sanity,Must,4.0,mono,ya,2D,"Detak jantung 60 BPM, loop 4 dtk. Sanity mulai turun.",Sanity rendah
+SFX/Sanity/sanity_heartbeat_fast,SFX Sanity,Must,3.0,mono,ya,2D,"Detak jantung 120 BPM, loop 3 dtk. Sanity sangat rendah.",Sanity rendah
+SFX/Sanity/sanity_fake_footstep,SFX Sanity,Must,3.0,mono,tidak,3D,"Langkah palsu: kering, jarak terlalu rata, sedikit lebih rendah.",Sanity rendah (suara palsu)
+SFX/Sanity/sanity_fake_door,SFX Sanity,Must,1.5,mono,tidak,3D,Pintu palsu terbuka: kering dan terlalu bersih.,Sanity rendah (suara palsu)
+SFX/Sanity/sanity_fake_knock,SFX Sanity,Must,2.0,mono,tidak,3D,Ketukan palsu tiga kali dari tempat yang tidak ada pintunya.,Sanity rendah (suara palsu)
+SFX/Sanity/sanity_fake_whisper_close,SFX Sanity,Must,1.8,stereo,tidak,2D,Bisikan palsu sangat dekat di telinga.,Sanity rendah (suara palsu)
+SFX/Sanity/contamination_loop,SFX Sanity,Should,8.0,stereo,ya,2D,"Suara kotor dan terdistorsi: gemuruh, gelembung bit-crush, ring mod. Loop 8 dtk. Naikkan volume sesuai level Contamination.",Contamination tinggi
+SFX/Sanity/contamination_pulse,SFX Sanity,Should,2.31,mono,tidak,2D,Lonjakan kontaminasi: gelombang rendah terdistorsi saat naik level.,Contamination naik level
+SFX/Clock/clock_tick,SFX Clock,Must,0.19,mono,tidak,3D,Satu detak jam (tik).,Forsaken Clock
+SFX/Clock/clock_tock,SFX Clock,Must,0.55,mono,tidak,3D,"Satu detak jam (tok), lebih berat.",Forsaken Clock
+SFX/Clock/clock_ticking_loop,SFX Clock,Must,4.0,mono,ya,3D,"Tik-tok jam 60 BPM, loop 4 dtk. Volume dinaikkan seiring waktu mendekati nol.",Forsaken Clock
+SFX/Clock/clock_approach,SFX Clock,Must,19.01,mono,tidak,2D,"Detak jam makin keras dan mendekat selama 16 dtk, dengan gemuruh yang naik. Tanpa loop.",Forsaken Clock mendekati nol
+SFX/Clock/clock_toll,SFX Clock,Could,6.39,mono,tidak,2D,Lonceng besar saat Forsaken Clock habis.,Waktu habis
+SFX/NPC/npc_satpam_voice_01,SFX NPC,Could,1.25,mono,tidak,2D,Suara dialog singkat tanpa kata untuk Satpam (variasi 1). Putar per baris dialog.,Satpam
+SFX/NPC/npc_satpam_voice_02,SFX NPC,Could,1.72,mono,tidak,2D,Suara dialog singkat tanpa kata untuk Satpam (variasi 2). Putar per baris dialog.,Satpam
+SFX/NPC/npc_satpam_voice_03,SFX NPC,Could,1.47,mono,tidak,2D,Suara dialog singkat tanpa kata untuk Satpam (variasi 3). Putar per baris dialog.,Satpam
+SFX/NPC/npc_satpam_voice_04,SFX NPC,Could,2.01,mono,tidak,2D,Suara dialog singkat tanpa kata untuk Satpam (variasi 4). Putar per baris dialog.,Satpam
+SFX/NPC/npc_kantin_voice_01,SFX NPC,Could,0.97,mono,tidak,2D,Suara dialog singkat tanpa kata untuk Penjaga Kantin (variasi 1). Putar per baris dialog.,Penjaga Kantin
+SFX/NPC/npc_kantin_voice_02,SFX NPC,Could,0.94,mono,tidak,2D,Suara dialog singkat tanpa kata untuk Penjaga Kantin (variasi 2). Putar per baris dialog.,Penjaga Kantin
+SFX/NPC/npc_kantin_voice_03,SFX NPC,Could,1.53,mono,tidak,2D,Suara dialog singkat tanpa kata untuk Penjaga Kantin (variasi 3). Putar per baris dialog.,Penjaga Kantin
+SFX/NPC/npc_kantin_voice_04,SFX NPC,Could,1.11,mono,tidak,2D,Suara dialog singkat tanpa kata untuk Penjaga Kantin (variasi 4). Putar per baris dialog.,Penjaga Kantin
+SFX/NPC/npc_bem_voice_01,SFX NPC,Could,1.22,mono,tidak,2D,Suara dialog singkat tanpa kata untuk Ketua BEM (variasi 1). Putar per baris dialog.,Ketua BEM
+SFX/NPC/npc_bem_voice_02,SFX NPC,Could,1.5,mono,tidak,2D,Suara dialog singkat tanpa kata untuk Ketua BEM (variasi 2). Putar per baris dialog.,Ketua BEM
+SFX/NPC/npc_bem_voice_03,SFX NPC,Could,1.07,mono,tidak,2D,Suara dialog singkat tanpa kata untuk Ketua BEM (variasi 3). Putar per baris dialog.,Ketua BEM
+SFX/NPC/npc_bem_voice_04,SFX NPC,Could,1.62,mono,tidak,2D,Suara dialog singkat tanpa kata untuk Ketua BEM (variasi 4). Putar per baris dialog.,Ketua BEM
+SFX/UI/ui_navigate,SFX UI,Must,0.09,mono,tidak,2D,Navigasi menu: tik lembut.,Hover dan pindah pilihan
+SFX/UI/ui_confirm,SFX UI,Must,0.35,mono,tidak,2D,Konfirmasi: dua nada naik yang lembut.,Tombol konfirmasi
+SFX/UI/ui_cancel,SFX UI,Must,0.3,mono,tidak,2D,Batal: dua nada turun yang lembut.,Tombol batal atau kembali
+SFX/UI/ui_error,SFX UI,Should,0.25,mono,tidak,2D,Penolakan: dengung rendah sumbang yang pendek.,Aksi tidak bisa dilakukan
+SFX/UI/pause_in,SFX UI,Should,0.9,mono,tidak,2D,Masuk jeda: desir teredam yang menutup dan dentum rendah.,Pause (bersama low-pass di Audio Mixer)
+SFX/UI/pause_out,SFX UI,Should,0.6,mono,tidak,2D,Keluar jeda: desir membuka.,Resume

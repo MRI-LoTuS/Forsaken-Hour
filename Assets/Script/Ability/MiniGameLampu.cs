@@ -30,9 +30,29 @@ public class MiniGameLampu : MonoBehaviour
     float tekanWaktu = -10f;
     int tekanIdx = -1;
 
-    GUIStyle gayaJudul, gayaTeks, gayaTombol;
-
     public void Atur(AbilityController p) { pemilik = p; }
+    // ---- data baca-saja untuk UI ----
+    public bool Menampilkan { get { return fase == Fase.Tampil; } }
+    public bool SedangNyala { get { return sedangNyala; } }
+    public int IndeksTampil { get { return indeksTampil; } }
+    public int IndeksInput { get { return indeksInput; } }
+    public int Salah { get { return salah; } }
+    public int BatasSalah { get { return batasSalah; } }
+    public int JumlahSakelar { get { return jumlahSakelar; } }
+    public int PanjangUrutan { get { return urutan != null ? urutan.Length : panjangUrutan; } }
+    public float SisaWaktu { get { return sisaWaktu; } }
+    public float BatasWaktu { get { return batasWaktu; } }
+    public float KilatSalah { get { return kilatSalah; } }
+    public float TekanWaktu { get { return tekanWaktu; } }
+    public int TekanIdx { get { return tekanIdx; } }
+    public PanelLampu Panel { get { return panel; } }
+    public int NilaiUrutan(int i) { return (urutan != null && i >= 0 && i < urutan.Length) ? urutan[i] : 0; }
+
+    void LateUpdate()
+    {
+        if (Aktif) MiniGameLampuUI.Perbarui(this);
+        else MiniGameLampuUI.Sembunyi();
+    }
 
     void Awake() { Aktif = false; }
     void OnDestroy() { Aktif = false; }
@@ -114,7 +134,7 @@ public class MiniGameLampu : MonoBehaviour
         }
     }
 
-    void Tekan(int i)
+    public void Tekan(int i)
     {
         if (!Aktif || fase != Fase.Input) return;
 
@@ -139,7 +159,7 @@ public class MiniGameLampu : MonoBehaviour
         }
     }
 
-    void Batal()
+    public void Batal()
     {
         Bersihkan(true);
     }
@@ -158,6 +178,7 @@ public class MiniGameLampu : MonoBehaviour
     {
         Aktif = false;
         panel = null;
+        MiniGameLampuUI.Sembunyi();
 
         if (pulihkanKontrol)
         {
@@ -175,62 +196,5 @@ public class MiniGameLampu : MonoBehaviour
             if (s != null) s.enabled = aktif;
     }
 
-    void OnGUI()
-    {
-        if (!Aktif) return;
-
-        if (gayaJudul == null)
-        {
-            gayaJudul = new GUIStyle(GUI.skin.label) { fontSize = 22, fontStyle = FontStyle.Bold };
-            gayaJudul.normal.textColor = new Color(0.92f, 0.9f, 0.82f);
-            gayaTeks = new GUIStyle(GUI.skin.label) { fontSize = 16 };
-            gayaTeks.normal.textColor = new Color(0.8f, 0.85f, 0.85f);
-            gayaTombol = new GUIStyle(GUI.skin.button) { fontSize = 26, fontStyle = FontStyle.Bold };
-        }
-
-        Texture2D putih = Texture2D.whiteTexture;
-        float lebar = 560f, tinggi = 400f;
-        Rect kotak = new Rect((Screen.width - lebar) * 0.5f, (Screen.height - tinggi) * 0.5f, lebar, tinggi);
-
-        bool baruSalah = Time.unscaledTime - kilatSalah < 0.3f;
-        GUI.color = baruSalah ? new Color(0.3f, 0.05f, 0.08f, 0.96f) : new Color(0.04f, 0.06f, 0.08f, 0.96f);
-        GUI.DrawTexture(kotak, putih);
-        GUI.color = new Color(0.7f, 0.15f, 0.2f, 1f);
-        GUI.DrawTexture(new Rect(kotak.x, kotak.y, kotak.width, 3f), putih);
-        GUI.color = Color.white;
-
-        GUI.Label(new Rect(kotak.x + 24f, kotak.y + 16f, lebar - 48f, 32f), "PANEL LAMPU", gayaJudul);
-
-        string status = fase == Fase.Tampil
-            ? "Hafalkan urutan sakelar..."
-            : "Ulangi urutannya    " + Mathf.CeilToInt(sisaWaktu) + " dtk    Kesempatan " + (batasSalah - salah + 1);
-        GUI.Label(new Rect(kotak.x + 24f, kotak.y + 56f, lebar - 48f, 28f), status, gayaTeks);
-
-        float tinggiTombol = 84f, lebarTombol = 140f, celah = 20f;
-        int kolom = 3;
-        float xAwal = kotak.x + (lebar - (kolom * lebarTombol + (kolom - 1) * celah)) * 0.5f;
-        float yAwal = kotak.y + 110f;
-
-        GUI.enabled = fase == Fase.Input;
-        for (int i = 0; i < jumlahSakelar; i++)
-        {
-            int baris = i / kolom, kol = i % kolom;
-            Rect r = new Rect(xAwal + kol * (lebarTombol + celah), yAwal + baris * (tinggiTombol + celah), lebarTombol, tinggiTombol);
-
-            bool nyalaDemo = fase == Fase.Tampil && sedangNyala
-                             && urutan[Mathf.Min(indeksTampil, urutan.Length - 1)] == i;
-            bool baruTekan = Time.unscaledTime - tekanWaktu < 0.15f && tekanIdx == i;
-            bool nyala = nyalaDemo || baruTekan;
-
-            GUI.backgroundColor = nyala ? new Color(0.95f, 0.9f, 0.55f) : new Color(0.35f, 0.4f, 0.42f);
-            GUI.contentColor = nyala ? Color.black : Color.white;
-            if (GUI.Button(r, (i + 1).ToString(), gayaTombol)) Tekan(i);
-        }
-        GUI.enabled = true;
-        GUI.backgroundColor = Color.white;
-        GUI.contentColor = Color.white;
-
-        GUI.Label(new Rect(kotak.x + 24f, kotak.yMax - 52f, 320f, 28f), "Mouse atau tombol 1 - " + jumlahSakelar, gayaTeks);
-        if (GUI.Button(new Rect(kotak.xMax - 24f - 120f, kotak.yMax - 52f, 120f, 36f), "Batal")) Batal();
-    }
+    
 }

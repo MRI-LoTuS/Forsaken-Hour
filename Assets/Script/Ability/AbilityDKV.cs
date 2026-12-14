@@ -57,9 +57,7 @@ public class AbilityDKV : AbilityBase
         cooldown = 0.4f;   // hanya penahan agar tidak di-spam
 
         baterai = SumberBaterai.Dapatkan(pemilik.gameObject);
-        ui = Object.FindFirstObjectByType<KameraDKVUI>(FindObjectsInactive.Include);
-        if (ui == null)
-            Debug.LogWarning("AbilityDKV: KameraDKVUI tidak ada di scene. Jalankan Tools > Buat UI Kamera DKV.");
+        ui = KameraDKVUI.Dapatkan();
 
         if (pemilik.Kamera != null)
             dataKamera = pemilik.Kamera.GetUniversalAdditionalCameraData();

@@ -26,10 +26,11 @@ public class AbilityInformatika : AbilityBase
     Fase fase = Fase.Tutup;
     int indeks;
     RenderTexture rt;
-    Texture2D derau, vignette;
     LaptopViewmodel viewmodel;
     float waktuGanti = -10f;
-    GUIStyle gayaTeks;
+    StalkerAI stalker;
+    Renderer[] stalkerRend;
+    bool sudahCariStalker;
 
     public bool Terbuka { get { return fase == Fase.Menonton; } }
 
@@ -40,8 +41,6 @@ public class AbilityInformatika : AbilityBase
         playerMovement.PengaliKecepatan = pengaliBawa;     // FR-25: laptop dibawa terus
 
         rt = new RenderTexture(lebarRT, tinggiRT, 16);
-        derau = new Texture2D(96, 54, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
-        vignette = BuatVignette();
 
         if (prefabViewmodel != null && pemilik.Kamera != null)
         {
@@ -87,6 +86,7 @@ public class AbilityInformatika : AbilityBase
 
     void Buka()
     {
+        sudahCariStalker = false;
         fase = Fase.Membuka;
         KunciPemain(true);                                   // berhenti sepenuhnya
         indeks = Mathf.Clamp(indeks, 0, CctvPengatur.Aktif.Count - 1);
@@ -105,6 +105,7 @@ public class AbilityInformatika : AbilityBase
 
     void Tutup()
     {
+        CctvUI.Sembunyi();
         fase = Fase.Menutup;
         foreach (var c in CctvPengatur.Aktif) c.Berhenti();
         Bunyi(suaraKlik);
@@ -115,6 +116,7 @@ public class AbilityInformatika : AbilityBase
 
     void SelesaiTutup()
     {
+        CctvUI.Sembunyi();
         foreach (var c in CctvPengatur.Aktif) c.Berhenti();
         fase = Fase.Tutup;
         KunciPemain(false);
@@ -142,19 +144,79 @@ public class AbilityInformatika : AbilityBase
     protected override void Update()
     {
         base.Update();
+        PerbaruiUi();
         if (fase != Fase.Menonton || PauseMenu.isPaused) return;
 
         var kb = Keyboard.current;
         if (kb == null) return;
         int arah = 0;
-        if (kb.eKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame) arah = 1;
-        if (kb.qKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame) arah = -1;
+        if (kb.eKey.wasPressedThisFrame || kb.dKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame) arah = 1;
+        if (kb.qKey.wasPressedThisFrame || kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame) arah = -1;
         if (arah != 0)
         {
             PilihKamera(indeks + arah);
-            waktuGanti = Time.unscaledTime;                  // layar berpindah: derau sesaat
+            waktuGanti = Time.unscaledTime;
             Bunyi(suaraCctv != null ? suaraCctv : suaraKlik);
         }
+    }
+
+    void PerbaruiUi()
+    {
+        bool tampil = fase == Fase.Menonton && CctvPengatur.Aktif.Count > 0
+                      && !TangkapManager.selesai && !ForsakenClock.selesai;
+        if (!tampil) { CctvUI.Sembunyi(); return; }
+
+        var c = CctvPengatur.Aktif[indeks];
+        Rect kotak;
+        bool deteksi = CariStalker(c, out kotak);
+        CctvUI.Perbarui(c, rt, Time.unscaledTime - waktuGanti < 0.25f, deteksi, kotak);
+    }
+
+    // Stalker "terdeteksi" bila terlihat oleh kamera CCTV: di dalam frustum, dekat, dan tidak terhalang.
+    bool CariStalker(CctvTitik c, out Rect vp)
+    {
+        vp = default(Rect);
+        var cam = c.Kamera;
+        if (cam == null) return false;
+
+        if (!sudahCariStalker)
+        {
+            sudahCariStalker = true;
+            stalker = FindFirstObjectByType<StalkerAI>();
+            stalkerRend = stalker != null ? stalker.GetComponentsInChildren<Renderer>() : null;
+        }
+        if (stalker == null || stalkerRend == null || !stalker.gameObject.activeInHierarchy) return false;
+
+        Bounds b = default(Bounds);
+        bool ada = false;
+        foreach (var r in stalkerRend)
+        {
+            if (r == null || !r.enabled) continue;
+            if (!ada) { b = r.bounds; ada = true; }
+            else b.Encapsulate(r.bounds);
+        }
+        if (!ada) return false;
+
+        Vector3 pos = cam.transform.position;
+        if ((b.center - pos).sqrMagnitude > 40f * 40f) return false;
+
+        float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 sudut = b.center + Vector3.Scale(b.extents,
+                new Vector3((i & 1) == 0 ? -1f : 1f, (i & 2) == 0 ? -1f : 1f, (i & 4) == 0 ? -1f : 1f));
+            Vector3 v = cam.WorldToViewportPoint(sudut);
+            if (v.z <= 0.1f) return false;
+            x0 = Mathf.Min(x0, v.x); x1 = Mathf.Max(x1, v.x);
+            y0 = Mathf.Min(y0, v.y); y1 = Mathf.Max(y1, v.y);
+        }
+        if (x1 < 0f || x0 > 1f || y1 < 0f || y0 > 1f) return false;
+
+        RaycastHit hit;
+        if (Physics.Linecast(pos, b.center, out hit) && !hit.transform.IsChildOf(stalker.transform)) return false;
+
+        vp = new Rect(x0, y0, x1 - x0, y1 - y0);
+        return true;
     }
 
     void Bunyi(AudioClip c)
@@ -165,84 +227,5 @@ public class AbilityInformatika : AbilityBase
     public override string TeksStatus()
     {
         return (fase == Fase.Menonton ? "LAPTOP ON " : "laptop ") + CctvPengatur.Aktif.Count + " kamera";
-    }
-
-    // ---------- tampilan layar penuh (tanpa aset, lewat OnGUI) ----------
-
-    void OnGUI()
-    {
-        if (fase != Fase.Menonton || CctvPengatur.Aktif.Count == 0) return;
-
-        float W = Screen.width, H = Screen.height;
-        var penuh = new Rect(0, 0, W, H);
-        Color lama = GUI.color;
-
-        if (gayaTeks == null)
-            gayaTeks = new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold };
-        int ukuran = Mathf.RoundToInt(H * 0.032f);
-        gayaTeks.fontSize = ukuran;
-
-        // gambar kamera, atau derau saat berpindah
-        GUI.color = Color.white;
-        if (Time.unscaledTime - waktuGanti < 0.25f) GambarDerau(penuh);
-        else GUI.DrawTexture(penuh, rt, ScaleMode.ScaleAndCrop, false);
-
-        // garis scan dan vignette
-        GUI.color = new Color(0f, 0f, 0f, 0.16f);
-        for (float y = 0; y < H; y += 4f)
-            GUI.DrawTexture(new Rect(0, y, W, 1.5f), Texture2D.whiteTexture);
-        GUI.color = new Color(1f, 1f, 1f, 0.85f);
-        GUI.DrawTexture(penuh, vignette, ScaleMode.StretchToFill, true);
-
-        // teks
-        var c = CctvPengatur.Aktif[indeks];
-        float m = H * 0.04f;
-        GUI.color = new Color(0.85f, 1f, 0.9f);
-        GUI.Label(new Rect(m, m, W * 0.6f, ukuran * 1.6f), "CAM " + (indeks + 1).ToString("00") + "   " + c.NamaLokasi.ToUpper(), gayaTeks);
-
-        if (((int)(Time.unscaledTime * 1.5f) % 2) == 0)
-        {
-            GUI.color = new Color(1f, 0.2f, 0.2f);
-            GUI.Label(new Rect(W - m - ukuran * 5f, m, ukuran * 5f, ukuran * 1.6f), "● REC", gayaTeks);
-        }
-
-        GUI.color = new Color(0.85f, 1f, 0.9f);
-        int dtk = (int)Time.time;
-        GUI.Label(new Rect(m, H - m - ukuran * 1.6f, W * 0.3f, ukuran * 1.6f),
-                  (dtk / 3600).ToString("00") + ":" + (dtk / 60 % 60).ToString("00") + ":" + (dtk % 60).ToString("00"), gayaTeks);
-
-        var tengah = new GUIStyle(gayaTeks) { alignment = TextAnchor.MiddleRight };
-        GUI.Label(new Rect(W * 0.35f, H - m - ukuran * 1.6f, W * 0.65f - m, ukuran * 1.6f),
-                  "Q / E  ganti kamera   (" + (indeks + 1) + "/" + CctvPengatur.Aktif.Count + ")      Klik kanan  tutup laptop", tengah);
-        GUI.color = lama;
-    }
-
-    void GambarDerau(Rect r)
-    {
-        var px = derau.GetPixels32();
-        for (int i = 0; i < px.Length; i++)
-        {
-            byte v = (byte)Random.Range(30, 200);
-            px[i] = new Color32(v, v, v, 255);
-        }
-        derau.SetPixels32(px);
-        derau.Apply();
-        GUI.DrawTexture(r, derau, ScaleMode.StretchToFill, false);
-    }
-
-    static Texture2D BuatVignette()
-    {
-        const int w = 128, h = 72;
-        var t = new Texture2D(w, h, TextureFormat.RGBA32, false);
-        for (int y = 0; y < h; y++)
-            for (int x = 0; x < w; x++)
-            {
-                float dx = (x + 0.5f) / w * 2f - 1f, dy = (y + 0.5f) / h * 2f - 1f;
-                float a = Mathf.Clamp01((Mathf.Sqrt(dx * dx + dy * dy) - 0.6f) / 0.9f);
-                t.SetPixel(x, y, new Color(0f, 0f, 0f, a * 0.8f));
-            }
-        t.Apply();
-        t.wrapMode = TextureWrapMode.Clamp;
-        return t;
     }
 }

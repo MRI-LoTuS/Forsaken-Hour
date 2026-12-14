@@ -55,6 +55,7 @@ public class PauseMenu : MonoBehaviour
         if (pausePanel != null) pausePanel.SetActive(false);   // panel lama tidak dipakai
         PauseUI.Tampil(this);
         Time.timeScale = 0f;
+        Suara.Putar("pause_in");
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         SetPlayerScript(false);
@@ -66,6 +67,7 @@ public class PauseMenu : MonoBehaviour
         if (pausePanel != null) pausePanel.SetActive(false);
         PauseUI.Sembunyi();
         Time.timeScale = 1.0f;
+        Suara.Putar("pause_out");
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         SetPlayerScript(true);

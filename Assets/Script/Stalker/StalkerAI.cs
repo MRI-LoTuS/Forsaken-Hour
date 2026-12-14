@@ -65,6 +65,8 @@ public class StalkerAI : MonoBehaviour
     Color warnaAsli;
 
     public bool Tertidur { get { return tidur; } }
+    public float SisaTidur { get { return tidur ? Mathf.Max(0f, akhirTidur - Time.time) : 0f; } }
+    public State Keadaan { get { return state; } }
 
     public State StateSekarang { get { return state; } }
 
@@ -327,8 +329,17 @@ public class StalkerAI : MonoBehaviour
     // Dipanggil asap Teknik Kimia. Stalker tidur, tidak bisa menangkap, lalu bangun dan mencari-cari.
     public void Tidur(float durasi, float kebal = 4f)
     {
-        if (tidur || state == State.Catch || TangkapManager.selesai || ForsakenClock.selesai) return;
-        if (Time.time < kebalSampai) return;   // baru bangun: kebal sebentar agar tidak dikunci terus
+        if (tidur || state == State.Catch || TangkapManager.selesai || ForsakenClock.selesai)
+        {
+            Debug.Log("[Stalker] Tidur ditolak: tidur=" + tidur + " state=" + state);
+            return;
+        }
+        if (Time.time < kebalSampai)
+        {
+            Debug.Log("[Stalker] Tidur ditolak: masih kebal " + (kebalSampai - Time.time).ToString("F1") + " dtk");
+            return;
+        }
+        Debug.Log("[Stalker] Tidur dimulai, durasi " + durasi);
 
         tidur = true;
         terpaku = false;

@@ -8593,7 +8593,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5def4c15fae24ae4ea74f230b63977ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuPanel
-  namaSceneGame: gedung
+  namaSceneGame: Labter
   panelShop: {fileID: 1247167370}
   panelTampilan: {fileID: 1820553433}
 --- !u!1 &1227767181
