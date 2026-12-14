@@ -13,6 +13,8 @@ public class Interactor : MonoBehaviour
     Pickup target;
     ForsakenClock jam;
     PanelLampu panel;
+    Pintu pintu;
+
 
     void OnEnable()
     {
@@ -42,21 +44,33 @@ public class Interactor : MonoBehaviour
         target = null;
         jam = null;
         panel = null;
+        pintu = null;
 
         if (!Terblokir())
         {
             Ray ray = new Ray(kamera.transform.position, kamera.transform.forward);
-            if (Physics.Raycast(ray, out RaycastHit hit, jarak))
+
+            var semua = Physics.RaycastAll(ray, jarak, ~0, QueryTriggerInteraction.Ignore);
+            System.Array.Sort(semua, (a, b) => a.distance.CompareTo(b.distance));
+
+            foreach (var h in semua)
             {
-                target = hit.collider.GetComponentInParent<Pickup>();
-                jam = hit.collider.GetComponentInParent<ForsakenClock>();
-                panel = hit.collider.GetComponentInParent<PanelLampu>();
+                // Lewati collider milik pemain sendiri
+                if (h.collider.transform.root == transform.root) continue;
+
+                target = h.collider.GetComponentInParent<Pickup>();
+                jam = h.collider.GetComponentInParent<ForsakenClock>();
+                panel = h.collider.GetComponentInParent<PanelLampu>();
+                pintu = h.collider.GetComponentInParent<Pintu>();
+
+                break;   // hanya objek pertama yang terkena
             }
         }
 
         string prompt;
         if (jam != null) prompt = jam.TeksPrompt();
         else if (panel != null) prompt = panel.TeksPrompt();
+        else if (pintu != null) prompt = pintu.TeksPrompt();
         else if (target != null) prompt = "[F] Ambil " + target.namaItem;
         else prompt = "";
 
@@ -77,6 +91,12 @@ public class Interactor : MonoBehaviour
         if (panel != null)
         {
             panel.Interaksi();
+            return;
+        }
+
+        if (pintu != null)
+        {
+            pintu.Interaksi(transform.position);
             return;
         }
 

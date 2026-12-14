@@ -4,6 +4,7 @@ using System;
 public static class HudData
 {
     public static string Prompt = "";            // diisi Interactor
+    public static string PromptNpc = "";         // diisi NpcBase
     public static string Lokasi = "GEDUNG A";
     public static int Lantai = 1;                // 0 = sembunyikan teks lantai
     public static int CurrencyTambahan;          // currency kecil yang dikumpulkan di dalam gedung
@@ -21,6 +22,7 @@ public static class HudData
     public static void Reset()
     {
         Prompt = "";
+        PromptNpc = "";
         CurrencyTambahan = 0;
         ObjektifPaksa = "";
     }

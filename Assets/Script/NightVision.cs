@@ -62,6 +62,7 @@ public class NightVision : MonoBehaviour
                 energi = 0f;
                 SetAktif(false);
                 Status("Baterai habis");
+                Suara.Putar("flashlight_dead");
             }
         }
 
@@ -88,6 +89,7 @@ public class NightVision : MonoBehaviour
         if (energi <= 0f)
         {
             Status("Baterai habis, tekan R untuk isi ulang");
+            Suara.Putar("flashlight_dead");
             return;
         }
 
@@ -112,6 +114,7 @@ public class NightVision : MonoBehaviour
         {
             energi = energiMaks;
             Status("Baterai diisi ulang");
+            Suara.Putar("item_battery_use");
             return true;
         }
 
@@ -121,6 +124,7 @@ public class NightVision : MonoBehaviour
 
     void SetAktif(bool nilai)
     {
+        if (aktif != nilai) Suara.Putar(nilai ? "flashlight_on" : "flashlight_off", 0.8f);
         aktif = nilai;
         if (overlayHijau != null) overlayHijau.SetActive(nilai);
         if (cahayaNV != null) cahayaNV.enabled = nilai;

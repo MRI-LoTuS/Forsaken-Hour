@@ -241,6 +241,8 @@ public static class UiKit
         c.selectedColor = Color.white;
         b.colors = c;
         if (klik != null) b.onClick.AddListener(klik);
+        string suaraKlik = (label == "Batal" || label == "Kembali" || label == "Tutup") ? "ui_cancel" : "ui_confirm";
+        b.onClick.AddListener(() => Suara.Putar(suaraKlik));
 
         Teks(img.transform, label, 0f, 0f, w, h, ukuran, warnaTeks, tebal, TextAlignmentOptions.Center);
         return b;
@@ -382,6 +384,7 @@ public class TombolFokus : MonoBehaviour, ISelectHandler, IDeselectHandler, IPoi
     public void OnSelect(BaseEventData e)
     {
         Terapkan(true);
+        Suara.Putar("ui_navigate", 0.5f);
         if (saatFokus != null) saatFokus();
     }
     public void OnDeselect(BaseEventData e) { Terapkan(false); }

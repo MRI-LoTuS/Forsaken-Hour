@@ -8,6 +8,8 @@ public class PanelLampu : MonoBehaviour
     [SerializeField] float durasiNyala = 45f;
     [SerializeField] float jedaGagal = 20f;
     [SerializeField] float radiusSuaraGagal = 15f;
+    [SerializeField] string namaLokasi = "Gedung E";
+    public string NamaLokasi { get { return namaLokasi; } }
 
     [Header("Indikator (opsional)")]
     [SerializeField] Renderer indikator;

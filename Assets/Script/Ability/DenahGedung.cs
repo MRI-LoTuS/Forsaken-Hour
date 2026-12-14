@@ -18,7 +18,8 @@ public class DenahGedung : MonoBehaviour
 
     [SerializeField] DenahLantai[] lantai;
     [SerializeField] Transform pojokBaratDaya;   // sudut kiri-bawah denah (X dan Z terkecil)
-    [SerializeField] Transform pojokTimurLaut;   // sudut kanan-atas denah (X dan Z terbesar)
+    [SerializeField] Transform pojokTimurLaut;  // sudut kanan-atas denah (X dan Z terbesar)
+    public string namaGedung = "Gedung E";
 
     void Awake() { Instance = this; }
     void OnDestroy() { if (Instance == this) Instance = null; }

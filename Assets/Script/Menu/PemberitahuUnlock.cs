@@ -1,22 +1,22 @@
 using System.Collections.Generic;
 
-// FR-15: layar unlock di main menu. Memakai ConfirmDialog yang sudah ada.
+// FR-15: layar unlock di main menu (kartu UnlockUI).
 // Muncul sekali per item: saat item baru bisa dibeli, atau saat level naik.
 public static class PemberitahuUnlock
 {
     public static void Periksa(MenuPanel panelShop)
     {
         var db = GameDatabase.Instance;
-        if (db == null || ConfirmDialog.Instance == null) return;
+        if (db == null) return;
 
         var p = ProfileService.Current;
         int level = Progresi.Level(p.exp);
-        var baris = new List<string>();
+        var daftar = new List<BarisUnlock>();
         bool ubah = false;
 
         if (level > p.levelDilihat)
         {
-            baris.Add("Level naik ke " + level);
+            daftar.Add(new BarisUnlock("LEVEL", "Level " + level, "naik"));
             p.levelDilihat = level;
             ubah = true;
         }
@@ -28,7 +28,7 @@ public static class PemberitahuUnlock
             string kunci = "p:" + pr.id;
             if (p.sudahDiberitahu.Contains(kunci)) continue;
             p.sudahDiberitahu.Add(kunci);
-            baris.Add("Prodi " + pr.namaTampil + " (" + pr.hargaUnlock + ")");
+            daftar.Add(new BarisUnlock("PRODI", pr.namaTampil, pr.hargaUnlock.ToString()));
             ubah = true;
         }
 
@@ -39,17 +39,17 @@ public static class PemberitahuUnlock
             string kunci = "k:" + k.id;
             if (p.sudahDiberitahu.Contains(kunci)) continue;
             p.sudahDiberitahu.Add(kunci);
-            baris.Add("Kosmetik " + k.namaTampil + " (" + k.harga + ")");
+            daftar.Add(new BarisUnlock("KOSMETIK", k.namaTampil, k.harga.ToString()));
             ubah = true;
         }
 
         if (!ubah) return;
         ProfileService.Simpan();
-        if (baris.Count == 0) return;
+        if (daftar.Count == 0) return;
 
-        ConfirmDialog.Instance.Buka("Ada yang baru!",
-            "- " + string.Join("\n- ", baris) + "\n\nBisa dibuka di Shop.",
-            () => { if (MenuNavigator.Instance != null && panelShop != null) MenuNavigator.Instance.Buka(panelShop); },
-            "Ke Shop", "Nanti");
+        UnlockUI.Tampil(daftar, () =>
+        {
+            if (MenuNavigator.Instance != null && panelShop != null) MenuNavigator.Instance.Buka(panelShop);
+        });
     }
 }

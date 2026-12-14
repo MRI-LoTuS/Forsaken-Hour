@@ -270,7 +270,7 @@ public class ShopUI : MonoBehaviour
             default:
                 KonfirmasiUI.Buka("Buka " + d.namaTampil + "?",
                     "Harga: " + N(d.hargaUnlock) + " currency.", "Beli",
-                    () => ProfileService.BukaProdi(d), "Batal");
+                    () => Suara.Putar(ProfileService.BukaProdi(d) ? "shop_success" : "shop_fail"), "Batal");
                 return;
         }
     }
@@ -341,7 +341,7 @@ public class ShopUI : MonoBehaviour
             default:
                 KonfirmasiUI.Buka("Beli " + c.namaTampil + "?",
                     "Harga: " + N(c.harga) + " currency.", "Beli",
-                    () => ProfileService.BeliKosmetik(c), "Batal");
+                    () => Suara.Putar(ProfileService.BeliKosmetik(c) ? "shop_success" : "shop_fail"), "Batal");
                 return;
         }
     }
@@ -425,6 +425,7 @@ public class ShopUI : MonoBehaviour
         int kurang = harga - ProfileService.Current.currency;
         KonfirmasiUI.Buka("Saldo kurang", "Butuh " + N(Mathf.Max(kurang, 0)) + " currency lagi.",
             "Ke Top-up", () => GantiTab(Tab.TopUp), "Tutup");
+        Suara.Putar("shop_fail");
     }
 
     // ---------- Pembantu kartu ----------

@@ -41,6 +41,7 @@ public class playerMovement : MonoBehaviour
     private bool _crouchHeld;
     private bool _isCrouching;
     private bool _sprintHeld;
+    public bool Jongkok { get { return _isCrouching; } }
 
     private float _standHeight;
     private float _feetOffset;   // Jarak dari pivot ke dasar kapsul

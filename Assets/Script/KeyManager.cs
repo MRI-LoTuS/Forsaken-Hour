@@ -30,14 +30,23 @@ public class KeyManager : MonoBehaviour
 
     void SebarKunci()
     {
-        if (prefabKunci == null || indukTitik == null)
+        if (prefabKunci == null)
         {
-            Debug.LogWarning("KeyManager: Prefab Kunci atau Induk Titik belum diisi");
+            Debug.LogWarning("KeyManager: Prefab Kunci belum diisi");
             return;
         }
 
         var titik = new List<Transform>();
-        foreach (Transform t in indukTitik) titik.Add(t);
+        if (GedungAcak.Instance != null && GedungAcak.Instance.titikKunci.Count > 0)
+            titik.AddRange(GedungAcak.Instance.titikKunci);          // gedung acak
+        else if (indukTitik != null)
+            foreach (Transform t in indukTitik) titik.Add(t);        // Labter (tetap)
+
+        if (titik.Count == 0)
+        {
+            Debug.LogWarning("KeyManager: tidak ada titik kunci");
+            return;
+        }
 
         // acak urutan titik (Fisher-Yates)
         for (int i = titik.Count - 1; i > 0; i--)
