@@ -318,7 +318,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 50267428}
-  - component: {fileID: 50267427}
   m_Layer: 0
   m_Name: ProfileDebugger
   m_TagString: Untagged
@@ -326,18 +325,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &50267427
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 50267426}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1f6687abb5a269b4594410022ef82d16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProfileDebug
 --- !u!4 &50267428
 Transform:
   m_ObjectHideFlags: 0
@@ -3444,8 +3431,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3999e1d9648c814aafb4cb2181444b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContentWarningPanel
-  tombolLanjut: {fileID: 1584972519}
-  teksTombol: {fileID: 1540545535}
   jedaDetik: 3
 --- !u!114 &502153425
 MonoBehaviour:

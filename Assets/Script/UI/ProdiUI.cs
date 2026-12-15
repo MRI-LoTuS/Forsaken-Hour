@@ -305,7 +305,7 @@ public class ProdiUI : MonoBehaviour
         nPanggung.text = dilihat.namaTampil.ToUpperInvariant();
         sPanggung.text = string.IsNullOrEmpty(dilihat.ruangAwal) ? "" : "Starting room: " + dilihat.ruangAwal;
 
-        tombolTampilan.gameObject.SetActive(pilih && panel != null && panel.AdaPanelTampilan);
+        tombolTampilan.gameObject.SetActive(false);
     }
 
     void SetStat(int i, float v)

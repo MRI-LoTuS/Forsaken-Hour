@@ -6,8 +6,8 @@ using UnityEngine;
 
 public static class ProfileService
 {
-    // Currency awal hanya untuk demo Shop. Ubah ke 0 saat rilis.
-    public const int CurrencyAwal = 500;
+    
+    public const int CurrencyAwal = 0;
 
     // Pengaman sederhana (NFR-06), bukan enkripsi sungguhan
     const string Garam = "ForsakenHour-ITK";

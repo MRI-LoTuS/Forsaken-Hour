@@ -1,34 +1,26 @@
-using System.Collections;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class ContentWarningPanel : MenuPanel
 {
-    [SerializeField] Button tombolLanjut;
-    [SerializeField] TMP_Text teksTombol;
     [SerializeField] float jedaDetik = 3f;
 
-    public override void SaatDibuka()
+    void OnEnable()
     {
-        tombolLanjut.interactable = false;
-        StartCoroutine(Hitung());
+        // Isi lama buatan scene disembunyikan. Tampilan memakai PeringatanUI.
+        var latar = GetComponent<Graphic>();
+        if (latar != null) latar.enabled = false;
+        foreach (Transform anak in transform) anak.gameObject.SetActive(false);
+
+        PeringatanUI.Tampil(this, jedaDetik);
     }
 
-    IEnumerator Hitung()
+    void OnDisable()
     {
-        float sisa = jedaDetik;
-        while (sisa > 0f)
-        {
-            teksTombol.text = "Saya Mengerti (" + Mathf.CeilToInt(sisa) + ")";
-            sisa -= Time.unscaledDeltaTime;
-            yield return null;
-        }
-        teksTombol.text = "Saya Mengerti";
-        tombolLanjut.interactable = true;
+        PeringatanUI.Sembunyi();
     }
 
-    // OnClick tombol Saya Mengerti
+    // Dipanggil tombol "Saya Mengerti"
     public void Lanjut()
     {
         ProfileService.Current.sudahLihatPeringatan = true;
@@ -36,7 +28,7 @@ public class ContentWarningPanel : MenuPanel
         MenuNavigator.Instance.KeUtama();
     }
 
-    // OnClick tombol Keluar
+    // Dipanggil tombol "Keluar"
     public void Keluar()
     {
         KeluarGame.Keluar();

@@ -37,7 +37,16 @@ public class PemainAnimasi : MonoBehaviour
         SembunyikanBadan();
     }
 
-    void OnEnable() { SembunyikanBadan(); }
+    void OnEnable()
+    {
+        SembunyikanBadan();
+        RenderPipelineManager.beginCameraRendering += SaatKameraMerender;
+    }
+
+    void OnDisable()
+    {
+        RenderPipelineManager.beginCameraRendering -= SaatKameraMerender;
+    }
     void Start() { SembunyikanBadan(); }
 
     void Update()
@@ -64,6 +73,14 @@ public class PemainAnimasi : MonoBehaviour
             model.localPosition = new Vector3(0f, cc.center.y - cc.height * 0.5f, 0f);
     }
 
+    void SaatKameraMerender(ScriptableRenderContext konteks, Camera k)
+    {
+        if (layerBadan < 0) return;
+        if (k.cameraType != CameraType.Game) return;   // Scene view tetap melihat badan
+        if (k.targetTexture != null) return;           // kamera CCTV tetap melihat badan
+        k.cullingMask &= ~(1 << layerBadan);
+    }
+
     void LateUpdate()
     {
         if (model == null) return;
@@ -85,6 +102,20 @@ public class PemainAnimasi : MonoBehaviour
         {
             foreach (var t in model.GetComponentsInChildren<Transform>(true))
                 if (t.gameObject.layer != layerBadan) t.gameObject.layer = layerBadan;
+
+            // Pastikan semua renderer milik badan ini ikut pindah layer,
+            // juga yang tidak berada di bawah 'model'.
+            if (animator != null)
+            {
+                foreach (var r in GetComponentsInChildren<Renderer>(true))
+                {
+                    // Hanya renderer yang Animator terdekatnya adalah Animator badan pemain.
+                    // Viewmodel ability tidak ikut.
+                    if (r.GetComponentInParent<Animator>(true) == animator
+                        && r.gameObject.layer != layerBadan)
+                        r.gameObject.layer = layerBadan;
+                }
+            }
 
             SembunyikanDi(kameraPemain);
             SembunyikanDi(Camera.main);
@@ -127,5 +158,26 @@ public class PemainAnimasi : MonoBehaviour
 
         if (Camera.main != null) return Camera.main.transform;
         return null;
+    }
+
+
+    [ContextMenu("Debug Kamera dan Badan")]
+    void DebugKamera()
+    {
+        foreach (var c in Camera.allCameras)
+            Debug.Log("[Kamera] " + c.name
+                + " depth=" + c.depth
+                + " badanTersembunyi=" + ((c.cullingMask & (1 << layerBadan)) == 0)
+                + " keTexture=" + (c.targetTexture != null));
+
+        int salah = 0;
+        foreach (var r in GetComponentsInChildren<Renderer>(true))
+            if (r.gameObject.layer != layerBadan)
+            {
+                salah++;
+                Debug.Log("[Badan] bukan layer badan: " + r.name
+                    + " layer=" + LayerMask.LayerToName(r.gameObject.layer));
+            }
+        Debug.Log("[Badan] renderer di luar layer badan: " + salah);
     }
 }
