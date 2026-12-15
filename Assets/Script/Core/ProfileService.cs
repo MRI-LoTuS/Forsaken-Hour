@@ -160,6 +160,28 @@ public static class ProfileService
         return true;
     }
 
+    // Satu simpan untuk currency dan catatan transaksi. Mengembalikan nomor transaksi.
+    public static string TopUp(string produk, int jumlah, int rupiah)
+    {
+        if (jumlah <= 0) return "";
+
+        var t = new TransaksiTopUp
+        {
+            id = Guid.NewGuid().ToString("N").Substring(0, 8).ToUpperInvariant(),
+            produk = produk,
+            jumlah = jumlah,
+            rupiah = rupiah,
+            waktu = DateTime.Now.ToString("yyyy-MM-dd HH:mm")
+        };
+
+        Current.currency += jumlah;
+        Current.riwayatTopUp.Add(t);
+        if (Current.riwayatTopUp.Count > 50) Current.riwayatTopUp.RemoveAt(0);
+
+        Simpan();
+        return t.id;
+    }
+
     // ---------- Prodi ----------
 
     public static bool ProdiTerbuka(string id)

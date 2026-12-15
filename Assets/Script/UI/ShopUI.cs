@@ -415,9 +415,22 @@ public class ShopUI : MonoBehaviour
 
     void KlikTopUp(Paket pk)
     {
-        KonfirmasiUI.Buka("Ambil +" + N(pk.jumlah) + " currency?",
-            "Ini simulasi. Tidak ada pembayaran uang asli.", "Ambil",
-            () => ProfileService.TambahCurrency(pk.jumlah), "Batal");
+        KonfirmasiUI.Buka("Beli " + pk.nama + "?",
+            "+" + N(pk.jumlah) + " currency seharga Rp " + N(pk.rupiah) + ".\n"
+            + "Ini simulasi. Tidak ada pembayaran uang asli.",
+            "Bayar", () => ProsesTopUp(pk), "Batal");
+    }
+
+    void ProsesTopUp(Paket pk)
+    {
+        string id = ProfileService.TopUp(pk.nama, pk.jumlah, pk.rupiah);
+        Suara.Putar("shop_success");
+
+        KonfirmasiUI.Buka("Pembelian berhasil",
+            "+" + N(pk.jumlah) + " currency.\n"
+            + "Saldo: " + N(ProfileService.Current.currency) + "\n"
+            + "No. transaksi: " + id,
+            "OK", null, null);
     }
 
     void SaldoKurang(int harga)

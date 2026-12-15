@@ -15,6 +15,7 @@ public class PlayerProfile
 
     // progres
     public int currency;
+    public List<TransaksiTopUp> riwayatTopUp = new List<TransaksiTopUp>();
     public int gedungTerjauh;
     public int exp;
     public int levelDilihat = 1;
@@ -45,4 +46,14 @@ public class PlayerProfile
     public float intensitasVinyet = 0.7f;
 
     public string tandaTangan = "";
+}
+
+[System.Serializable]
+public class TransaksiTopUp
+{
+    public string id;
+    public string produk;
+    public int jumlah;
+    public int rupiah;
+    public string waktu;
 }

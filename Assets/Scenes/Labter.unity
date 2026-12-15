@@ -60484,13 +60484,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EventNpcRahasia
   prefabNpc: {fileID: 2028505164927535728, guid: 573ae6004fc98c646a7a9e0d76c311f9, type: 3}
   indukTitik: {fileID: 858293514}
-  peluangMuncul: 0
+  peluangMuncul: 0.303
   peluangJebakan: 0
-  kunciMinimal: 0
-  waktuMinimal: 5
+  kunciMinimal: 1
+  waktuMinimal: 120
   sanityMaksimal: 100
-  jarakMinDariPemain: 1
-  modeUji: 1
+  jarakMinDariPemain: 20
+  modeUji: 0
   jarakUji: 6
   skalaNpc: 3
   maksBedaTinggi: 8
@@ -164028,30 +164028,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 749119695}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1207427376 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 235003922413907330, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
-  m_PrefabInstance: {fileID: 7122626705334105298}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1207427377
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1207427376}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f73d56b196bb9014289462d39a2ac960, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ForsakenClock
-  teksPesan: {fileID: 1340482374}
-  panelMenang: {fileID: 572391890}
-  teksHadiah: {fileID: 1577587169}
-  scriptDimatikan: []
-  menuScene: MainMenu
-  visual: {fileID: 5077535710919999142, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
-  warnaMati: {r: 0.5, g: 0.5, b: 0.5, a: 1}
 --- !u!1 &1208297398
 GameObject:
   m_ObjectHideFlags: 0
@@ -255909,7 +255885,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1207427377}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ForsakenClock, Assembly-CSharp
         m_MethodName: KeMenuUtama
         m_Mode: 1
@@ -297782,6 +297758,75 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!1001 &1892625220857854944
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1414898595588223854, guid: 63bb781df28813e4d8b2d092da84d682, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -146.32272
+      objectReference: {fileID: 0}
+    - target: {fileID: 1414898595588223854, guid: 63bb781df28813e4d8b2d092da84d682, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.59
+      objectReference: {fileID: 0}
+    - target: {fileID: 1414898595588223854, guid: 63bb781df28813e4d8b2d092da84d682, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 35.61
+      objectReference: {fileID: 0}
+    - target: {fileID: 1414898595588223854, guid: 63bb781df28813e4d8b2d092da84d682, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1414898595588223854, guid: 63bb781df28813e4d8b2d092da84d682, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1414898595588223854, guid: 63bb781df28813e4d8b2d092da84d682, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1414898595588223854, guid: 63bb781df28813e4d8b2d092da84d682, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1414898595588223854, guid: 63bb781df28813e4d8b2d092da84d682, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1414898595588223854, guid: 63bb781df28813e4d8b2d092da84d682, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 270
+      objectReference: {fileID: 0}
+    - target: {fileID: 1414898595588223854, guid: 63bb781df28813e4d8b2d092da84d682, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1795082930747107796, guid: 63bb781df28813e4d8b2d092da84d682, type: 3}
+      propertyPath: m_Name
+      value: ForsakenClock
+      objectReference: {fileID: 0}
+    - target: {fileID: 5766297874527449433, guid: 63bb781df28813e4d8b2d092da84d682, type: 3}
+      propertyPath: teksPesan
+      value: 
+      objectReference: {fileID: 1340482374}
+    - target: {fileID: 5766297874527449433, guid: 63bb781df28813e4d8b2d092da84d682, type: 3}
+      propertyPath: teksHadiah
+      value: 
+      objectReference: {fileID: 1577587169}
+    - target: {fileID: 5766297874527449433, guid: 63bb781df28813e4d8b2d092da84d682, type: 3}
+      propertyPath: panelMenang
+      value: 
+      objectReference: {fileID: 572391890}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 63bb781df28813e4d8b2d092da84d682, type: 3}
 --- !u!23 &1892993581994545491
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -313146,70 +313191,6 @@ MonoBehaviour:
   m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
---- !u!1001 &7122626705334105298
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 235003922413907330, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
-      propertyPath: m_Name
-      value: ForsakenClock
-      objectReference: {fileID: 0}
-    - target: {fileID: 235003922413907330, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2524470916502837435, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -174.37036
-      objectReference: {fileID: 0}
-    - target: {fileID: 2524470916502837435, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 8.200008
-      objectReference: {fileID: 0}
-    - target: {fileID: 2524470916502837435, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 42.047455
-      objectReference: {fileID: 0}
-    - target: {fileID: 2524470916502837435, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7067174
-      objectReference: {fileID: 0}
-    - target: {fileID: 2524470916502837435, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2524470916502837435, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.707496
-      objectReference: {fileID: 0}
-    - target: {fileID: 2524470916502837435, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2524470916502837435, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2524470916502837435, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 90.063
-      objectReference: {fileID: 0}
-    - target: {fileID: 2524470916502837435, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 235003922413907330, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1207427377}
-  m_SourcePrefab: {fileID: 100100000, guid: 3963ef34eb721a245ad20cf9c4710c9a, type: 3}
 --- !u!1 &7133512845466526270
 GameObject:
   m_ObjectHideFlags: 0
@@ -320554,7 +320535,6 @@ SceneRoots:
   - {fileID: 480575959}
   - {fileID: 1910463701}
   - {fileID: 1389756366}
-  - {fileID: 7122626705334105298}
   - {fileID: 1104029711}
   - {fileID: 915392895}
   - {fileID: 889285303}
@@ -320584,3 +320564,4 @@ SceneRoots:
   - {fileID: 187349433}
   - {fileID: 2127317888}
   - {fileID: 7872396364125596753}
+  - {fileID: 1892625220857854944}
